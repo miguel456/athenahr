@@ -184,19 +184,43 @@
             <div class="card">
 
                 <div class="card-header">
-                    <h3>{{ __('Account data') }}</h3>
+                    <h3>{{ __('Personal details') }}</h3>
                 </div>
 
-                <div class="row">
+                <div class="card-body">
+                    <div class="row">
 
-                    <div class="col">
+                        <div class="col">
+                            <label for="uname">{{ __('Account name') }}</label>
+                            <input id="uname" type="text" class="form-control" value="{{ $user->name }}" disabled>
+                        </div>
 
-
+                        <div class="col">
+                            <label for="uemail">{{ __('Account email')  }}</label>
+                            @if(!is_null($user->email_verified_at))
+                                <span class="badge badge-success ml-2"><i class="fas fa-check-square"> </i> {{ __('Verified') }}</span>
+                            @else
+                                <span class="badge badge-danger ml-2"><i class="fas fa-exclamation-circle"></i>  {{ __('Not verified') }}</span>
+                            @endif
+                            <input id="uemail" type="email" class="form-control" value="{{ $user->email }}" disabled>
+                        </div>
 
                     </div>
 
-                </div>
+                    <div class="row">
+                        <div class="col">
+                            <label for="uip">{{ __('Current IP address') }}</label>
+                            <input type="text" class="form-control" id="uip" value="{{ $user->originalIP }}" disabled>
+                        </div>
+                    </div>
 
+                    <div class="row">
+                        <div class="col">
+                            <label for="uregdate">{{ __('Registration date') }}</label>
+                            <input id="uregdate" class="form-control" type="text" value="{{ $user->created_at }}" disabled>
+                        </div>
+                    </div>
+                </div>
             </div>
 
         </div>
