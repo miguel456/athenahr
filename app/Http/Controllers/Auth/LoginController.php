@@ -102,7 +102,7 @@ class LoginController extends Controller
                     'prev' => $user->originalIP,
                     'new' => $request->ip()
                 ]);
-                $user->originalIP = $request->ip();
+                $user->currentIp = $request->ip();
                 $user->save();
             }
         }
