@@ -78,8 +78,7 @@
                       <thead>
                       <tr>
                           <th>{{__('Name')}}</th>
-                          <th>{{ __('Rank') }}</th>
-                          <th>{{__('Status')}}</th>
+                          <th>{{ __('Role') }}</th>
                           <th>{{__('Registration date')}}</th>
                           <th>{{__('Actions')}}</th>
                       </tr>
@@ -97,9 +96,6 @@
                                     @else
                                         <span class="badge-warning badge"><i class="fas fa-user"></i> {{ __('Member') }}</span>
                                     @endif
-                                </td>
-                                <td>
-                                    <x-account-status user-id="{{ $user->id }}"></x-account-status>
                                 </td>
                                 <td>{{$user->created_at}}</td>
                                 <td>

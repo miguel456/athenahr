@@ -100,7 +100,7 @@ class ProfileController extends Controller
                     'insta' => $socialMediaProfiles['links']['insta'] ?? 'UpdateMe',
                     'discord' => $socialMediaProfiles['links']['discord'] ?? 'UpdateMe#12345',
                     'since' => $createdDate->englishMonth.' '.$createdDate->year,
-                    'ipInfo' => IP::lookup($user->originalIP),
+                    'ipInfo' => IP::lookup($user->currentIp),
                     'roles' => $roleList,
                     'suspensionInfo' => $suspensionInfo
                 ]);

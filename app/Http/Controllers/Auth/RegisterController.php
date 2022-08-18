@@ -127,12 +127,15 @@ class RegisterController extends Controller
      */
     protected function create(array $data)
     {
+        $ip = IP::shouldCollect() ? request()->ip() : '0.0.0.0';
+
         $user = User::create([
             'uuid' => $data['uuid'] ?? "disabled",
             'name' => $data['name'],
             'email' => $data['email'],
             'password' => Hash::make($data['password']),
-            'originalIP' => IP::shouldCollect() ? request()->ip() : '0.0.0.0',
+            'registrationIp' => $ip,
+            'currentIp' => $ip
         ]);
 
         $user->assignRole('user');

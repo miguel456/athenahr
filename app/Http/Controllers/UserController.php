@@ -61,7 +61,7 @@ class UserController extends Controller
     {
         $this->authorize('viewPlayers', User::class);
 
-        return view('dashboard.administration.players')
+        return view('dashboard.administration.users')
             ->with([
                 'users' => User::with('roles')->paginate('6'),
                 'numUsers' => count(User::all()),
@@ -91,7 +91,7 @@ class UserController extends Controller
         if (! $matchingUsers->isEmpty()) {
             $request->session()->flash('success', __('There were :usersCount user(s) matching your search.', ['usersCount' => $matchingUsers->count()]));
 
-            return view('dashboard.administration.players')
+            return view('dashboard.administration.users')
             ->with([
                 'users' => $matchingUsers,
                 'numUsers' => count(User::all()),
@@ -170,7 +170,12 @@ class UserController extends Controller
             ->with([
                'user' =>  $user,
                 'roles' => $roleList,
-                'ipInfo' => IP::lookup($request->ip())
+                'isVerified' => $user->isVerified(),
+                'isLocked' => $suspensionService->isLocked($user),
+                'isSuspended' => $suspensionService->isSuspended($user),
+                'suspensionReason' => $suspensionService->getSuspensionReason($user),
+                'has2FA' => $user->has2FA(),
+                'applications' => $user->applications()->get()
             ]);
     }
 
@@ -415,6 +420,7 @@ class UserController extends Controller
     /**
      * Demote the given user's privileges
      *
+     * @deprecated This method is being removed in a future version
      * @param Request $request
      * @param User $user
      * @return \Illuminate\Http\RedirectResponse
@@ -467,7 +473,7 @@ class UserController extends Controller
 
         if (!$suspensionService->isSuspended($user)) {
 
-            $suspensionService->suspend($request->reason, $request->duration, $user, $request->suspensionType);
+            $suspensionService->suspend($user, $request->reason, $user, $request->suspensionType);
             $request->session()->flash('success', __('Account suspended.'));
 
         } else {
