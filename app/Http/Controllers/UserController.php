@@ -174,6 +174,7 @@ class UserController extends Controller
                 'isLocked' => $suspensionService->isLocked($user),
                 'isSuspended' => $suspensionService->isSuspended($user),
                 'suspensionReason' => $suspensionService->getSuspensionReason($user),
+                'suspensionDuration' => $suspensionService->getSuspensionDuration($user),
                 'has2FA' => $user->has2FA(),
                 'applications' => $user->applications()->get()
             ]);
