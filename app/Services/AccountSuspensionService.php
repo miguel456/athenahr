@@ -58,6 +58,16 @@ class AccountSuspensionService
         $user->bans->delete();
     }
 
+    /**
+     * Checks whether a user is suspended
+     *
+     * @param User $user The user to check
+     * @return bool Whether the mentioned user is suspended
+     */
+    public function isSuspended(User $user): bool {
+        return !is_null($user->bans);
+    }
+
 
 
 
@@ -101,18 +111,15 @@ class AccountSuspensionService
         return $user->save();
     }
 
-
-
     /**
-     * Checks whether a user is suspended
+     * Checks whether an account is locked
      *
      * @param User $user The user to check
-     * @return bool Whether the mentioned user is suspended
+     * @return bool Whether the mentioned account is locked
      */
-    public function isSuspended(User $user): bool {
-        return !is_null($user->bans);
+    public function isLocked(User $user): bool {
+        return $user->administratively_locked == 1;
     }
-
 
     /**
      * Retrieves the reason for the user's suspension.
@@ -130,33 +137,6 @@ class AccountSuspensionService
         }
 
         return null;
-    }
-    /**
-     * Checks whether an account is locked
-     *
-     * @param User $user The user to check
-     * @return bool Whether the mentioned account is locked
-     */
-    public function isLocked(User $user): bool {
-        return $user->administratively_locked == 1;
-    }
-
-    /**
-     * Takes a suspension directly and makes it permanent.
-     *
-     * @param Ban $ban The suspension to make permanent
-     */
-    public function makePermanent(Ban $ban): void {
-
-        Log::alert('A suspension has just been made permanent.', [
-            'target_email' => $ban->user->email
-        ]);
-
-        $ban->bannedUntil = null;
-        $ban->isPermanent = true;
-
-        $ban->save();
-
     }
 
     /**
