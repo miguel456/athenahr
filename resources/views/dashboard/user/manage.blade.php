@@ -338,7 +338,7 @@
 
             <div class="card">
                 <div class="card-header">
-                    <h3><i class="fas fa-shield-alt"></i> {{ __('Moderation actions') }}</h3>
+                    <h3><i class="fas fa-shield-alt"></i> {{ __('Admin actions') }}</h3>
                 </div>
 
                 <div class="card-body">
@@ -361,7 +361,9 @@
                                 <button type="submit" class="btn btn-success mr-2"><i class="fas fa-user"></i> {{ __('Unsuspend account') }}</button>
                             </form>
                         @endif
-                    <button onclick="$('#deleteAccount').modal('show')" type="button" class="btn btn-danger"><i class="fas fa-trash"></i> {{ __('Delete account') }}</button>
+                        <button class="btn-danger btn mr-3" type="button"><i class="fas fa-key"></i> {{ __('Force password reset') }}</button>
+                        <button class="btn-danger btn mr-3" type="button"><i class="fas fa-unlock"></i> {{ __('Reset MFA') }}</button>
+                        <button onclick="$('#deleteAccount').modal('show')" type="button" class="btn btn-danger"><i class="fas fa-trash"></i> {{ __('Delete account') }}</button>
                 </div>
             </div>
         </div>
