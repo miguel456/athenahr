@@ -109,10 +109,12 @@ class LoginController extends Controller
     }
 
     public function discordRedirect() {
-        return Socialite::driver('discord')->redirect();
+        return Socialite::driver('discord')
+            ->scopes(['email', 'guilds.join', 'guilds.members.read', 'guilds'])
+            ->redirect();
     }
 
     public function discordCallback() {
-        // TODO;
+
     }
 }

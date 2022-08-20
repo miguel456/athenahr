@@ -77,5 +77,16 @@ body {
   .login-card-footer-nav a {
     font-size: 14px;
     color: #919aa3; }
+.btn-discord {
+    color: #FFFFFF;
+    background-color: #5865f2;
+    border-radius: 20px;
+}
+
+.btn-discord:hover {
+    border-color: #5865f2;
+    border-width: 1px;
+    background-color: #FFFFFF !important;
+}
 
 /*# sourceMappingURL=login.css.map */

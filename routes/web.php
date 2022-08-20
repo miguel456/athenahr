@@ -78,10 +78,10 @@ Route::group(['prefix' => LaravelLocalization::setLocale(), 'middleware' => ['lo
             ->name('verify2FA');
 
 
-        Route::get('/auth/redirect/discord', [LoginController::class, 'discordRedirect'])
+        Route::get('/redirect/discord', [LoginController::class, 'discordRedirect'])
             ->name('discordRedirect');
 
-        Route::get('/auth/callback/discord', [LoginController::class, 'discordCallback'])
+        Route::get('/callback/discord', [LoginController::class, 'discordCallback'])
             ->name('discordCallback');
 
     });

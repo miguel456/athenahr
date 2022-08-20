@@ -45,6 +45,10 @@
                     <input type="checkbox" name="remember" id="remember" />
                   </div>
                   <input name="login" id="login" class="btn btn-block login-btn mb-4" type="submit" value="{{__('Sign in')}}">
+                  <p class="text-center">{{ __('OR') }}</p>
+                  <div class="social-login">
+                        <a class="btn btn-block mb-4 btn-discord" href="{{ route('discordRedirect') }}"><i class="fa-brands fa-discord"></i> Continue with Discord</a>
+                  </div>
                 </form>
                 <a href="{{ route('password.request') }}" class="forgot-password-link">{{__('Forgot password?')}}</a>
                 <p class="login-card-footer-text">{{__("Don't have an account?")}} <a href="{{ route('register') }}" class="text-reset">{{__('Sign up here')}}</a></p>
