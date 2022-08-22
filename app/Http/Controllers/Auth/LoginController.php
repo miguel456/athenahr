@@ -26,8 +26,11 @@ use App\Services\AccountSuspensionService;
 use App\User;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Log;
 use App\Facades\IP;
+use Illuminate\Support\Str;
 use Laravel\Socialite\Facades\Socialite;
 
 class LoginController extends Controller
@@ -108,13 +111,5 @@ class LoginController extends Controller
         }
     }
 
-    public function discordRedirect() {
-        return Socialite::driver('discord')
-            ->scopes(['email', 'guilds.join', 'guilds.members.read', 'guilds'])
-            ->redirect();
-    }
 
-    public function discordCallback() {
-
-    }
 }
