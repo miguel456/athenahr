@@ -43,6 +43,8 @@ return [
         // optional
         'allow_gif_avatars' => (bool)env('DISCORD_AVATAR_GIF', true),
         'avatar_default_extension' => env('DISCORD_EXTENSION_DEFAULT', 'jpg'), // only pick from jpg, png, webp
+        'home_guild' => env('DISCORD_HOME_GUILD'),
+        'staff_guild' => env('DISCORD_STAFF_GUILD', null)
     ],
 
     'mailgun' => [
@@ -66,4 +68,7 @@ return [
         'beams_secret_key' => 'Your Secret Key',
     ],
 
+    'cpanel' => [
+        'api_token' => env('CPANEL_API_TOKEN', null)
+    ]
 ];
