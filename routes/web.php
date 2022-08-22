@@ -22,6 +22,7 @@
 use App\Http\Controllers\AbsenceController;
 use App\Http\Controllers\ApplicationController;
 use App\Http\Controllers\AppointmentController;
+use App\Http\Controllers\Auth\DiscordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\TwofaController;
 use App\Http\Controllers\BanController;
@@ -78,10 +79,10 @@ Route::group(['prefix' => LaravelLocalization::setLocale(), 'middleware' => ['lo
             ->name('verify2FA');
 
 
-        Route::get('/redirect/discord', [LoginController::class, 'discordRedirect'])
+        Route::get('/redirect/discord', [DiscordController::class, 'discordRedirect'])
             ->name('discordRedirect');
 
-        Route::get('/callback/discord', [LoginController::class, 'discordCallback'])
+        Route::get('/callback/discord', [DiscordController::class, 'discordCallback'])
             ->name('discordCallback');
 
     });
