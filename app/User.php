@@ -24,9 +24,11 @@ namespace App;
 use App\Services\AccountSuspensionService;
 use App\Traits\HandlesAccountTokens;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Crypt;
 use Mpociot\Teamwork\Traits\UserHasTeams;
 use Spatie\Permission\Traits\HasRoles;
 
@@ -97,6 +99,33 @@ class User extends Authenticatable implements MustVerifyEmail
     public function absences()
     {
         return $this->hasMany('App\Absence', 'requesterID');
+    }
+
+
+    // ACCESSORS AND MUTATORS
+
+    /**
+     * Encrypt/decrypt the Discord access token. Data is encrypted at rest.
+     *
+     * @return Attribute
+     */
+    public function discordToken(): Attribute {
+        return Attribute::make(
+            get: fn ($value) => Crypt::decryptString($value),
+            set: fn ($value) => Crypt::encryptString($value)
+        );
+    }
+
+    /**
+     * Encrypt/decrypt the Discord refresh token. Data is encrypted at rest.
+     *
+     * @return Attribute
+     */
+    public function discordRefreshToken(): Attribute {
+        return Attribute::make(
+            get: fn ($value) => Crypt::decryptString($value),
+            set: fn ($value) => Crypt::encryptString($value)
+        );
     }
 
 
