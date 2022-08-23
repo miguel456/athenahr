@@ -29,6 +29,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Http;
 
+// Small wrapper for the necessary sections of the Discord API; A library is overkill here
 class Discord
 {
 
@@ -37,6 +38,15 @@ class Discord
      * @var string
      */
     protected string $workingGuild;
+
+
+    /**
+     * Current user.
+     *
+     * @var User The user all methods will affect.
+     */
+    protected User $user;
+
 
 
     public function __construct() {
@@ -59,35 +69,49 @@ class Discord
     }
 
     /**
-     * Adds sepcified user to specified guild. Bot must be member of target guild, and account must be linked
+     * Sets the current user, upon validation
      *
      * @param User $user
+     * @return Discord
+     * @throws AccountNotLinkedException
+     */
+    public function setUser(User $user): Discord
+    {
+       if ($user->hasDiscordConnection()) {
+           $this->user = $user;
+           return $this;
+       }
+
+       throw new AccountNotLinkedException('Specified website user has not linked their Discord account yet.');
+    }
+
+
+
+
+    /**
+     * Adds current working user to current working guild. Bot must be member of target guild, and account must be linked
+     *
      * @return object|bool A GuildMember object; false if member is already in guild
-     * @throws AccountNotLinkedException Thrown when user didn't link/create their account yet
      * @throws RequestException Any client and server errors
      * @see https://discord.com/developers/docs/resources/guild#guild-member-object
      */
-    public function addGuildMember(User $user): object|bool
+    public function addGuildMember(): object|bool
     {
-        if ($user->hasDiscordConnection()) {
-            $params = [
-              'access_token' => $user->discord_token
-            ];
+        $params = [
+            'access_token' => $this->user->discord_token
+        ];
 
-            $member = Http::withBody(json_encode($params), 'application/json')
-                ->withHeaders([
-                    'Authorization' => 'Bot ' . config('services.discord.token')
-                ])->put(config('services.discord.base_url') . "/guilds/{$this->workingGuild}/members/{$user->discord_user_id}")
-                    ->throw();
+        $member = Http::withBody(json_encode($params), 'application/json')
+            ->withHeaders([
+                'Authorization' => 'Bot ' . config('services.discord.token')
+            ])->put(config('services.discord.base_url') . "/guilds/{$this->workingGuild}/members/{$this->user->discord_user_id}")
+            ->throw();
 
-            if ($member->successful() && $member->status() == 204) {
-                return false;
-            } else {
-                return (object) $member->json();
-            }
+        if ($member->successful() && $member->status() == 204) {
+            return false;
+        } else {
+            return (object) $member->json();
         }
-
-        throw new AccountNotLinkedException('Specified Discord user has not linked their account yet.');
     }
 
 
@@ -95,21 +119,19 @@ class Discord
      * Bans a specified user from the guild.
      * May be called from the suspension service optionally by the banning user
      *
-     * @param User $user The user to ban from the Guild
      * @param string $reason The reason to supply Discord with
      * @return void Nothing on success
      * @throws RequestException
+     * @throws AccountNotLinkedException
      */
-    public function addGuildBan(User $user, string $reason): void {
+    public function addGuildBan(string $reason): void {
+        Http::withHeaders([
+            'Authorization' => 'Bot ' . config('services.discord.token'),
+            'X-Audit-Log-Reason' => $reason
+        ])->put(config('services.discord.base_url') . "/guilds/{$this->workingGuild}/bans/{$this->user->discord_user_id}")
+            ->throw();
 
-        if ($user->hasDiscordConnection()) {
-            $req = Http::withHeaders([
-                'Authorization' => 'Bot ' . config('services.discord.token'),
-                'X-Audit-Log-Reason' => $reason
-            ])->put(config('services.discord.base_url') . "/guilds/{$this->workingGuild}/bans/{$user->discord_user_id}")
-                ->throw();
-        }
-
+        throw new AccountNotLinkedException('Specified website user has not linked their Discord account yet.');
     }
 
 
