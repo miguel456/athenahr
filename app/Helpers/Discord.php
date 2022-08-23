@@ -135,6 +135,25 @@ class Discord
     }
 
     /**
+     * @param string $reason The removal reason to provide Discord with (e.g. ban expired)
+     * @return null|bool Null on unnan, false if user is not banned
+     * @throws RequestException
+     */
+    public function removeGuildBan(string $reason): null|bool {
+
+        if ($this->getGuildBan($this->user)) {
+            Http::withHeaders([
+                'Authorization' => 'Bot ' . config('services.discord.token'),
+                'X-Audit-Log-Reason' => $reason
+            ])->delete(config('services.discord.base_url') . "/guilds/{$this->workingGuild}/bans/{$this->user->discord_user_id}")
+                ->throw();
+
+            return null;
+        }
+        return false;
+    }
+
+    /**
      * Gets (possible) ban for current user.
      *
      * @return object|bool Ban object if user is banned. Null
@@ -152,6 +171,5 @@ class Discord
 
         return ($ban->successful()) ? (object) $ban->json() : $ban->throwIf($ban->status() !== 404);
     }
-
 
 }
