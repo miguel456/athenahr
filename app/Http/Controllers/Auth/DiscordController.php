@@ -49,8 +49,8 @@ class DiscordController extends Controller
             'username' => $discordUser->getNickname(),
             'currentIp' => \request()->ip(),
             'discord_user_id' => $discordUser->getId(),
-            'discord_token' => Crypt::encryptString($discordUser->token),
-            'discord_refresh_token' => Crypt::encryptString($discordUser->refreshToken)
+            'discord_token' => $discordUser->token,
+            'discord_refresh_token' => $discordUser->refreshToken
         ], [
             'email' => $discordUser->getEmail()
         ]);
