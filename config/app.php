@@ -291,6 +291,7 @@ return [
         \App\Providers\OptionsProvider::class,
         App\Providers\DigitalStorageProvider::class,
         App\Providers\JSONProvider::class,
+        App\Providers\DiscordOuthProvider::class,
         NotificationChannels\Discord\DiscordServiceProvider::class,
 
     ],
@@ -349,7 +350,8 @@ return [
         'Markdown' => GrahamCampbell\Markdown\Facades\Markdown::class,
         'ContextAwareValidator' => App\Facades\ContextAwareValidation::class,
         'Settings' => App\Facades\Options::class,
-        'JSON' => App\Facades\JSON::class
+        'JSON' => App\Facades\JSON::class,
+        'DiscordOauth' => App\Facades\Discord::class
 
     ],
 
