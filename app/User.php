@@ -121,19 +121,17 @@ class User extends Authenticatable implements MustVerifyEmail
 
 
     public function isEligible(): bool {
-        $eligible = false;
-        $lastApplication = Application::where('applicantUserID', $this->id)->latest()->first();
+        $lastApplication = Application::where('applicantUserID', $this->getAttribute('id'))->latest()->first();
 
         if (is_null($lastApplication)) {
-           $eligible = true;
+            return true;
         }
 
         if ($lastApplication->created_at->diffInMonths(now()) > 1 && in_array($lastApplication->applicationStatus, ['DENIED', 'APPROVED'])) {
-
-            $eligible = true;
+            return true;
         }
 
-        return $eligible;
+        return false;
     }
 
 

@@ -96,20 +96,25 @@ class ApplicationController extends Controller
 
     public function saveApplicationAnswers(Request $request, $vacancySlug)
     {
-        try {
+        if (Auth::user()->isEligible()) {
+            try {
+                $this->applicationService->fillForm(Auth::user(), $request->all(), $vacancySlug);
 
-            $this->applicationService->fillForm(Auth::user(), $request->all(), $vacancySlug);
+            } catch (VacancyNotFoundException | IncompleteApplicationException | UnavailableApplicationException $e) {
 
-        } catch (VacancyNotFoundException | IncompleteApplicationException | UnavailableApplicationException $e) {
+                return redirect()
+                    ->back()
+                    ->with('error', $e->getMessage());
+            }
 
             return redirect()
-                ->back()
-                ->with('error', $e->getMessage());
+                ->to(route('showUserApps'))
+                ->with('success', __('Thank you! Your application has been processed and our team will get to it shortly.'));
         }
 
         return redirect()
             ->to(route('showUserApps'))
-            ->with('success', __('Thank you! Your application has been processed and our team will get to it shortly.'));
+            ->with('error', __('Your account is not eligible to submit a new application.'));
     }
 
     public function updateApplicationStatus(Request $request, Application $application, $newStatus)
