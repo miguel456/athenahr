@@ -22,6 +22,7 @@
 namespace App\Http\Middleware;
 
 use App\Application;
+use App\User;
 use Carbon\Carbon;
 use Closure;
 use Exception;
@@ -35,6 +36,8 @@ class ApplicationEligibility
     /**
      * Handle an incoming request.
      *
+     * @deprecated Deprecated in 0.9.0
+     * @see User::isEligible()
      * @param Request $request
      * @param Closure $next
      * @return mixed
