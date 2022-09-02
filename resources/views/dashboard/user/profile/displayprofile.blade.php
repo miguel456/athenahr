@@ -72,17 +72,6 @@
                     @endif
 
                 </div>
-
-                <div class="card-footer text-center">
-
-                    @foreach ($profile->user->roles as $role)
-
-                        <span class="badge badge-success mr-2">{{ucfirst($role->name)}}</span>
-
-                    @endforeach
-
-                </div>
-
             </div>
 
         </div>
