@@ -230,7 +230,7 @@ return [
         [
             'text' => 'm_home',
             'icon' => 'fas fa-home',
-            'url' => 'dashboard',
+            'url' => '/',
         ],
         [
             'header' => 'h_applications',
