@@ -380,16 +380,16 @@ return [
                 [
                     'text' => 'm_devtools',
                     'icon' => 'fas fa-code',
-                    'url' => '/admin/devtools',
+                    'route' => 'devTools',
                     'can' => 'admin.developertools.use',
                 ],
             ],
         ],
         [
-            'text' => 'm_s_logs',
-            'url' => '/admin/maintenance/system-logs',
+            'text' => 'App logs',
+            'url' => '/admin/developers/logs',
             'icon' => 'fas fa-clipboard-list',
-            'can' => 'admin.maintenance.logs.view',
+            'can' => 'admin.developertools.use',
         ],
     ],
 

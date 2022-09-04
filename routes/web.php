@@ -299,6 +299,9 @@ Route::group(['prefix' => LaravelLocalization::setLocale(), 'middleware' => ['lo
             Route::delete('accounts/delete/{user}', [UserController::class, 'delete'])
                 ->name('deleteUser');
 
+            Route::patch('accounts/force-reset/{user}', [UserController::class, 'forcePasswordReset'])
+                ->name('force-reset-user');
+
             Route::patch('accounts/update/{user}', [UserController::class, 'update'])
                 ->name('updateUser');
 
@@ -345,7 +348,7 @@ Route::group(['prefix' => LaravelLocalization::setLocale(), 'middleware' => ['lo
                 ->name('updateForm');
 
 
-            Route::group(['prefix' => 'devtools'], function () {
+            Route::group(['prefix' => 'developers'], function () {
 
                 Route::get('/', [DevToolsController::class, 'index'])
                     ->name('devTools');

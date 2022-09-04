@@ -47,6 +47,7 @@ use App\Vote;
 use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
 use Illuminate\Notifications\Messages\MailMessage;
+use Illuminate\Support\Facades\Gate;
 
 class AuthServiceProvider extends ServiceProvider
 {
@@ -89,6 +90,18 @@ class AuthServiceProvider extends ServiceProvider
                 ->action('Verify account', $url)
                 ->salutation('The team at ' . config('app.name'));
 
+        });
+
+        Gate::define('viewLogViewer', function (?User $user){
+            return $user->hasPermissionTo('admin.developertools.use');
+        });
+
+        Gate::define('downloadLogFile', function (User $user){
+           return $user->hasPermissionTo('admin.developertools.use');
+        });
+
+        Gate::define('deleteLogFile', function (User $user){
+            return $user->hasPermissionTo('admin.developertools.use');
         });
     }
 }
