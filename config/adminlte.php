@@ -233,12 +233,6 @@ return [
             'url' => 'dashboard',
         ],
         [
-            'text' => 'm_directory',
-            'icon' => 'fas fa-users',
-            'url' => 'users/directory',
-            'can' => 'profiles.view.others',
-        ],
-        [
             'header' => 'h_applications',
             'can' => 'applications.view.own',
         ],

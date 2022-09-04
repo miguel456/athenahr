@@ -108,9 +108,6 @@ Route::group(['prefix' => LaravelLocalization::setLocale(), 'middleware' => ['lo
             ->name('dashboard')
             ->middleware('eligibility');
 
-            Route::get('users/directory', [ProfileController::class, 'index'])
-                ->name('directory');
-
             Route::resource('teams', TeamController::class);
 
             Route::post('teams/{team}/invites/send', [TeamController::class, 'invite'])

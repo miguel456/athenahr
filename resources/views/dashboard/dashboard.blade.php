@@ -270,33 +270,6 @@
         @endif
 
       </div>
-
-
-      <div class="row mt-4">
-
-        <div class="col">
-
-            <div class="card">
-
-                <div class="card-header">
-
-                    <h4>
-                      <i class="fa fa-calendar"></i>&nbsp;&nbsp;{{__('Your upcoming interviews')}} (<i>{{__('Coming soon')}}</i>)
-                    </h4>
-
-                </div>
-
-                <div class="card-body">
-
-                    <div id="upcomingCalendar"></div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-      </div>
 @stop
 @section('footer')
     @include('breadcrumbs.dashboard.footer')
