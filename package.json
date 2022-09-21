@@ -12,7 +12,7 @@
     },
     "devDependencies": {
         "axios": "^0.21",
-        "bootstrap": "^4.0.0",
+        "bootstrap": "^4.6.2",
         "cross-env": "^7.0",
         "empty-module": "0.0.2",
         "jquery": "^3.2",
@@ -34,6 +34,7 @@
         "chart.js": "^2.9.3",
         "flatpickr": "^4.6.3",
         "locale-js": "^1.1.1",
-        "moment": "^2.25.0"
+        "moment": "^2.25.0",
+        "shards-ui": "^3.0.0"
     }
 }
