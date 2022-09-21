@@ -30,11 +30,13 @@ use App\Http\Requests\ChangePasswordRequest;
 use App\Http\Requests\DeleteUserRequest;
 use App\Http\Requests\FlushSessionsRequest;
 use App\Http\Requests\Remove2FASecretRequest;
+use App\Http\Requests\Reset2FASecretRequest;
 use App\Http\Requests\SearchPlayerRequest;
 use App\Http\Requests\UpdateUserRequest;
 use App\Notifications\ChangedPassword;
 use App\Notifications\EmailChanged;
 use App\Notifications\PasswordAdminResetNotification;
+use App\Notifications\TwoFactorResetNotification;
 use App\Services\AccountSuspensionService;
 use App\Traits\DisablesFeatures;
 use App\Traits\HandlesAccountDeletion;
@@ -443,6 +445,39 @@ class UserController extends Controller
         $request->session()->flash('success', __('Two-factor authentication disabled.'));
 
         return redirect()->back();
+    }
+
+
+    /**
+     * Remove the given user's two factor secret key
+     *
+     * @param Reset2FASecretRequest $request
+     * @param User $user
+     * @return \Illuminate\Http\RedirectResponse
+     */
+    public function reset2FASecret(Reset2FASecretRequest $request, User $user) {
+
+        if ($user->has2FA()) {
+            Log::warning('SECURITY: Disabling two factor authentication (admin initiated)', [
+                'initiator' => $request->user()->email,
+                'target' => $user->email,
+                'ip' => $request->ip(),
+            ]);
+
+            $user->twofa_secret = null;
+            $user->password = null;
+            $user->save();
+
+            $user->notify(new TwoFactorResetNotification());
+
+            return redirect()
+                ->back()
+                ->with('success', __('Two factor removed & user notified.'));
+        }
+
+        return redirect()
+            ->back()
+            ->with('error', 'This user does not have two-factor authentication enabled.');
     }
 
 

@@ -302,6 +302,9 @@ Route::group(['prefix' => LaravelLocalization::setLocale(), 'middleware' => ['lo
             Route::patch('accounts/force-reset/{user}', [UserController::class, 'forcePasswordReset'])
                 ->name('force-reset-user');
 
+            Route::patch('accounts/reset-twofa/{user}', [UserController::class, 'reset2FASecret'])
+                ->name('reset-twofa');
+
             Route::patch('accounts/update/{user}', [UserController::class, 'update'])
                 ->name('updateUser');
 
