@@ -219,6 +219,9 @@ Route::group(['prefix' => LaravelLocalization::setLocale(), 'middleware' => ['lo
             Route::patch('/settings/account/change-password', [UserController::class, 'changePassword'])
                 ->name('changePassword');
 
+            Route::patch('/settings/account/add-password', [UserController::class, 'setUnlinkPassword'])
+                ->name('addPassword');
+
 
 
             Route::patch('/settings/account/change-email', [UserController::class, 'changeEmail'])
