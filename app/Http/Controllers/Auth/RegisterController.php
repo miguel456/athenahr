@@ -23,6 +23,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Profile;
+use App\Services\AccountSuspensionService;
 use App\User;
 use App\Facades\Options;
 use App\Facades\IP;
@@ -63,12 +64,12 @@ class RegisterController extends Controller
         $this->middleware('guest');
     }
 
-    public function showRegistrationForm()
+    public function showRegistrationForm(AccountSuspensionService $service)
     {
-        $users = User::where('originalIP', \request()->ip())->get();
+        $users = User::where('currentIp', \request()->ip())->get();
 
         foreach ($users as $user) {
-            if ($user && $user->isBanned()) {
+            if ($user && $service->isSuspended($user)) {
                 Log::alert('Suspended user attempting to use registration form', [
                     'ip' => \request()->ip(),
                     'email' => $user->email
