@@ -23,6 +23,7 @@ namespace App\Http\Controllers;
 
 use App\Ban;
 use App\Facades\IP;
+use App\Facades\Options;
 use App\Http\Requests\Add2FASecretRequest;
 use App\Http\Requests\BanUserRequest;
 use App\Http\Requests\ChangeEmailRequest;
@@ -184,6 +185,7 @@ class UserController extends Controller
                 'isSuspended' => $suspensionService->isSuspended($user),
                 'hasDiscord' => $user->hasDiscordConnection(),
                 'hasPassword' => $user->hasPassword(),
+                'requireLicense' => Options::getOption('requireGameLicense'),
                 'suspensionReason' => $suspensionService->getSuspensionReason($user),
                 'suspensionDuration' => $suspensionService->getSuspensionDuration($user),
                 'has2FA' => $user->has2FA(),

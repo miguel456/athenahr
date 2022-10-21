@@ -22,6 +22,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Facades\Discord;
+use App\Facades\Options;
 use App\Http\Controllers\Controller;
 use App\User;
 use Illuminate\Support\Facades\Auth;
@@ -72,7 +73,7 @@ class DiscordController extends Controller
         } else {
 
             $oAuthUser = User::create([
-                'uuid' => Str::uuid(),
+                'uuid' => null,
                 'name' => $discordUser->getName(),
                 'email' => $discordUser->getEmail(),
                 'email_verified_at' => now(), // verify the account since it came from a trusted provider

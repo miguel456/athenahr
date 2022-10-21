@@ -193,11 +193,13 @@
             <label for="name">{{__('Name')}}</label>
             <input {{ ($demoActive) ? 'disabled' : '' }} id="name" type="text" name="name" class="form-control" required value="{{ $user->name }}" />
 
-            <label for="uuid">{{ __('Mojang UUID (deprecated)') }}</label>
-            <input {{ ($demoActive) ? 'disabled' : '' }} id="uuid" type="text" name="uuid" class="form-control" required value="{{ $user->uuid ?? "disabled" }}" />
-            <p class="text-muted text-sm">
-                <i class="fas fa-exclamation-triangle"></i> {{__('If the setting "Require Valid Game License" is activated, editing this field may have unintended consequences. Proceed with caution.')}}
-            </p>
+            @if ($requireLicense)
+                <label for="uuid">{{ __('Mojang UUID (deprecated)') }}</label>
+                <input {{ ($demoActive) ? 'disabled' : '' }} id="uuid" type="text" name="uuid" class="form-control" required value="{{ $user->uuid ?? "disabled" }}" />
+                <p class="text-muted text-sm">
+                    <i class="fas fa-exclamation-triangle"></i> {{__('If the setting "Require Valid Game License" is activated, editing this field may have unintended consequences. Proceed with caution.')}}
+                </p>
+            @endif
 
             <div class="form-group mt-3">
 
