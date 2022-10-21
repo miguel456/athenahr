@@ -45,8 +45,11 @@ use App\Traits\HandlesAccountDeletion;
 use App\Traits\ReceivesAccountTokens;
 use App\User;
 use Google2FA;
+use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Http\Client\RequestException;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Redirector;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
@@ -249,41 +252,66 @@ class UserController extends Controller
 
 
     /**
+     * Sets a new password for the user.
+     *
+     * @param SetNewPasswordRequest $request
+     * @return Application|RedirectResponse|Redirector
+     */
+    public function setPassword(SetNewPasswordRequest $request) {
+
+        if (!Auth::user()->hasPassword()) {
+
+            Auth::user()->password = Hash::make($request->newpass);
+            Auth::user()->save();
+
+            Auth::logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            return redirect(route('login'));
+        }
+
+        return redirect()
+            ->back()
+            ->with('error', __('Your account already has a password.'));
+    }
+
+
+    /**
      * Sets a user's password and removes their discord information from storage
      *
      * @param User $user
      * @param SetNewPasswordRequest $request
      * @return \Illuminate\Contracts\Foundation\Application|\Illuminate\Http\RedirectResponse|\Illuminate\Routing\Redirector
      */
-    public function setUnlinkPassword(SetNewPasswordRequest $request, DiscordService $discordService)
+    public function unlinkDiscordAccount(Request $request, DiscordService $discordService)
     {
-        Auth::user()->password = Hash::make($request->newpass);
-        Auth::user()->save();
+        if ($request->user()->hasPassword()) {
+            try {
+                $discordService->revokeAccountTokens(Auth::user());
+                Log::warning('Revoking social account tokens, user initiated', [
+                    'user' => Auth::user()->email
+                ]);
+            } catch (RequestException $requestException) {
 
-        try {
-            $discordService->revokeAccountTokens(Auth::user());
-            Log::warning('Revoking social account tokens, user initiated', [
-                'user' => Auth::user()->email
-            ]);
-        } catch (RequestException $requestException) {
+                if ($requestException->getCode() == 401) {
+                    return redirect(route('discordRedirect'));
+                }
 
-            if ($requestException->getCode() == 401) {
-                return redirect(route('discordRedirect'));
+                Log::error('Error while trying to revoke Discord credentials', [$requestException->getMessage()]);
+                return redirect()
+                    ->back()
+                    ->with('error', __('An unknown error ocurred. Please try again later.'));
             }
 
-            Log::error('Error while trying to revoke Discord credentials', [$requestException->getMessage()]);
-            return redirect()
-                ->back()
-                ->with('error', __('An unknown error ocurred. Please try again later.'));
+            $request->session()->flash('success', __('Discord account unlinked successfully. Link it again by re-authorizing the app with the same account in the login screen, or through your account settings.'));
+            return redirect()->back();
         }
 
+        return redirect()
+            ->back()
+            ->with('error', __('Please set a password for your account first before trying to unlink Discord.'));
 
-        Auth::logout();
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
-
-        $request->session()->flash('success', 'Discord account unlinked! You may now login with your Discord email and brand new password.');
-        return redirect(route('login'));
     }
 
 

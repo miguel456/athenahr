@@ -28,7 +28,7 @@ class SetNewPasswordRequest extends FormRequest
     public function rules()
     {
         return [
-            'newpass' => 'required|string|min:10|confirmed'
+            'newpass' => 'required|string|min:10|confirmed',
         ];
     }
 }

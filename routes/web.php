@@ -219,8 +219,11 @@ Route::group(['prefix' => LaravelLocalization::setLocale(), 'middleware' => ['lo
             Route::patch('/settings/account/change-password', [UserController::class, 'changePassword'])
                 ->name('changePassword');
 
-            Route::patch('/settings/account/add-password', [UserController::class, 'setUnlinkPassword'])
+
+            Route::patch('/settings/account/add-password', [UserController::class, 'setPassword'])
                 ->name('addPassword');
+            Route::patch('/settings/account/unlink-oauth', [UserController::class, 'unlinkDiscordAccount'])
+                ->name('unlink-discord-account');
 
 
 
