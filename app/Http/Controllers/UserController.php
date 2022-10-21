@@ -534,7 +534,7 @@ class UserController extends Controller
      * @return \Illuminate\Http\RedirectResponse
      */
     public function reset2FASecret(Reset2FASecretRequest $request, User $user) {
-
+        // note: could invalidate other sessions for increased security
         if ($user->has2FA()) {
             Log::warning('SECURITY: Disabling two factor authentication (admin initiated)', [
                 'initiator' => $request->user()->email,
