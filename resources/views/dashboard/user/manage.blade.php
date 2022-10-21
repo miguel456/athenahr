@@ -272,10 +272,18 @@
                         </div>
                     </div>
 
-                    <div class="mt-2">
+                    <div class="mt-2 mb-2">
                         <label>{{ __('Account indicators') }}</label>
                         <x-account-status is-verified="{{ $isVerified }}" is-locked="{{ $isLocked }}" is-suspended="{{ $isSuspended }}" has2-f-a="{{ $has2FA }}" />
                     </div>
+
+                    @if($user->hasDiscordConnection())
+                        <div class="mt-2">
+                            <h5><i class="fas fa-check-circle text-success"></i> {!! __('Connected to Discord as  <i style="color: #5865F2" class="fab fa-discord"></i> :tag', ['tag' => $user->username]) !!}</h5>
+                            <p class="text-muted">{{ __('User ID: :discordUserID', ['discordUserID' => $user->discord_user_id]) }}</p>
+                        </div>
+                    @endif
+
                 </div>
 
                 <div class="card-footer">
