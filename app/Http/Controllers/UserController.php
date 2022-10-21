@@ -360,7 +360,7 @@ class UserController extends Controller
 
         $this->authorize('adminEdit', $user);
 
-        if (!$user->hasPassword()) {
+        if ($user->hasPassword()) {
             $user->notify(new PasswordAdminResetNotification());
 
             $user->password = null;
