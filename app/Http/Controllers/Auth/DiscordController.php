@@ -85,6 +85,8 @@ class DiscordController extends Controller
                 'discord_refresh_token' => $discordUser->refreshToken
             ]);
 
+            $oAuthUser->assignRole('user');
+
             Auth::login($oAuthUser, true);
         }
 
