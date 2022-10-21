@@ -276,7 +276,7 @@
 
                     <div class="mt-2 mb-2">
                         <label>{{ __('Account indicators') }}</label>
-                        <x-account-status has-discord="{{ $hasDiscord }}" is-verified="{{ $isVerified }}" is-locked="{{ $isLocked }}" is-suspended="{{ $isSuspended }}" has2-f-a="{{ $has2FA }}" />
+                        <x-account-status has-password="{{ $hasPassword }}" has-discord="{{ $hasDiscord }}" is-verified="{{ $isVerified }}" is-locked="{{ $isLocked }}" is-suspended="{{ $isSuspended }}" has2-f-a="{{ $has2FA }}" />
                     </div>
 
                     @if($user->hasDiscordConnection())

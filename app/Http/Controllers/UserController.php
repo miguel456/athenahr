@@ -183,6 +183,7 @@ class UserController extends Controller
                 'isLocked' => $suspensionService->isLocked($user),
                 'isSuspended' => $suspensionService->isSuspended($user),
                 'hasDiscord' => $user->hasDiscordConnection(),
+                'hasPassword' => $user->hasPassword(),
                 'suspensionReason' => $suspensionService->getSuspensionReason($user),
                 'suspensionDuration' => $suspensionService->getSuspensionDuration($user),
                 'has2FA' => $user->has2FA(),

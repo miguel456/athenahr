@@ -12,20 +12,22 @@ class AccountStatus extends Component
         $isSuspended,
         $isLocked,
         $has2FA,
-        $hasDiscord;
+        $hasDiscord,
+        $hasPassword;
 
     /**
      * Create a new component instance.
      *
      * @return void
      */
-    public function __construct($isVerified, $isSuspended, $isLocked, $has2FA, $hasDiscord)
+    public function __construct($isVerified, $isSuspended, $isLocked, $has2FA, $hasDiscord, $hasPassword)
     {
         $this->isVerified = $isVerified;
         $this->isSuspended = $isSuspended;
         $this->isLocked = $isLocked;
         $this->has2FA = $has2FA;
         $this->hasDiscord = $hasDiscord;
+        $this->hasPassword = $hasPassword;
     }
 
     /**
