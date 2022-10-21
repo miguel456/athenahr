@@ -17,6 +17,12 @@
                 <span class="badge badge-danger ml-2"><i class="fas fa-exclamation-circle"></i>  {{ __('Unverified Email') }}</span>
             @endif
 
+                @if($hasDiscord)
+                    <span class="badge badge-success ml-2"><i class="fas fa-link"> </i> {{ __('Connected to Discord') }}</span>
+                @else
+                    <span class="badge badge-danger ml-2"><i class="fas fa-exclamation-circle"></i>  {{ __('Disconnected from Discord') }}</span>
+                @endif
+
             @if ($has2FA)
                 <span class="badge badge-success ml-2"><i class="fas fa-lock"> </i> {{ __('MFA Active') }}</span>
             @else
