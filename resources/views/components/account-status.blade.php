@@ -19,8 +19,10 @@
 
             @if($hasPassword)
                  <span class="badge badge-info ml-2"><i class="fas fa-key"></i> {{ __('Uses password') }}</span>
-            @else
+            @elseif($hasDiscord)
                  <span class="badge badge-info ml-2"><i class="fas fa-passport"></i>  {{ __('Passwordless signin') }}</span>
+            @else
+                 <span class="badge badge-info ml-2"><i class="fas fa-times"></i>  {{ __('No password') }}</span>
             @endif
 
                 @if($hasDiscord)
