@@ -36,7 +36,7 @@ class ApplicationService
                 ]);
         } else {
 
-            throw new ApplicationNotFoundException('The application you\'re looking for could not be found or it is currently unavailable.', 404);
+            throw new ApplicationNotFoundException(__('The application you\'re looking for could not be found or it is currently unavailable.'), 404);
 
         }
     }
