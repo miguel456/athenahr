@@ -44,7 +44,6 @@ class DiscordController extends Controller
 
     public function discordCallback() {
 
-
         try {
 
             $discordUser = Socialite::driver('discord')->user();
@@ -89,6 +88,10 @@ class DiscordController extends Controller
             $oAuthUser->assignRole('user');
 
             Auth::login($oAuthUser, true);
+        }
+
+        if (session()->has('discordApplicationRedirectedSlug')) {
+            return redirect(route('renderApplicationForm', ['vacancySlug' => session()->pull('discordApplicationRedirectedSlug')]));
         }
 
         return redirect()
