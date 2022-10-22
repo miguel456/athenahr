@@ -25,6 +25,8 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class VacancyRequest extends FormRequest
 {
+    public mixed $requiresDiscordAccount;
+
     /**
      * Determine if the user is authorized to make this request.
      *
@@ -50,6 +52,7 @@ class VacancyRequest extends FormRequest
             'discordRole' => 'nullable|string',
             'vacancyCount' => 'required|integer',
             'vacancyFormID' => 'required|integer',
+            'requireDiscordAccount' => 'required|string'
         ];
     }
 }

@@ -88,7 +88,13 @@
                                 <label for="vacancyCount">{{__('Free slots')}}</label>
                                 <input rel="txtTooltip" title="{{__('The number of free slots decreases each time an applicant is approved for this vacancy.')}}" data-toggle="tooltip" data-placement="bottom" type="text" id="vacancyCount" name="vacancyCount" class="form-control">
 
-
+                                <div class="form-check mt-4">
+                                    <input type="hidden" value="off" name="requireDiscordAccount">
+                                    <input class="form-check-input" type="checkbox" value="" id="requireDiscordAccount" name="requireDiscordAccount">
+                                    <label class="text-bold form-check-label" for="requireDiscordAccount">
+                                        {{ __('Require a Discord account for users to apply') }}
+                                    </label>
+                                </div>
                             </div>
                         </form>
 

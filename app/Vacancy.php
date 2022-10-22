@@ -44,6 +44,7 @@ class Vacancy extends Model
         'vacancyStatus',
         'vacancySlug',
         'team_id',
+        'requiresDiscord'
 
     ];
 
