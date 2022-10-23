@@ -91,6 +91,18 @@
 
         </div>
 
+        @if ($vacancy->requiresDiscord && Auth::user()->hasDiscordConnection())
+
+            <div class="row mt-3">
+
+                <div class="col">
+                    <h5>{!! __(':preIcon Applying as :icon :discordUsername', ['preIcon' => '<i class="fas fa-check-circle" style="color: green;"></i>', 'icon' => '<i class="fab fa-discord" style="color: #5865F2"></i>', 'discordUsername' => Auth::user()->username]) !!}</h5>
+                </div>
+
+            </div>
+
+        @endif
+
 
         <div class="row">
 
