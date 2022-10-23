@@ -110,6 +110,10 @@
                 <label for="remainingSlots">{{__('Remaining slots')}}</label>
                 <input type="text" class="form-control" value="{{ $vacancy->vacancyCount }}" id="remainingSlots" name="vacancyCount" />
 
+                  <label for="requiredAge">{{__('Minimum age')}}</label>
+                  <input type="number" min="13" max="100" class="form-control" value="{{ $vacancy->requiredAge }}" id="requiredAge" name="requiredAge" />
+
+
                   <div class="form-check mt-4">
                       <input type="hidden" value="off" name="requireDiscordAccount">
                       <input class="form-check-input" type="checkbox" id="requireDiscordAccount" name="requireDiscordAccount" @if($vacancy->requiresDiscord) checked @endif>

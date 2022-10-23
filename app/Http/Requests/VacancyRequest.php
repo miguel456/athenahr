@@ -52,7 +52,8 @@ class VacancyRequest extends FormRequest
             'discordRole' => 'nullable|string',
             'vacancyCount' => 'required|integer',
             'vacancyFormID' => 'required|integer',
-            'requireDiscordAccount' => 'required|string'
+            'requireDiscordAccount' => 'required|string',
+            'requiredAge' => 'required|integer|numeric|min:13|max:100'
         ];
     }
 }

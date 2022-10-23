@@ -88,6 +88,10 @@
                                 <label for="vacancyCount">{{__('Free slots')}}</label>
                                 <input rel="txtTooltip" title="{{__('The number of free slots decreases each time an applicant is approved for this vacancy.')}}" data-toggle="tooltip" data-placement="bottom" type="text" id="vacancyCount" name="vacancyCount" class="form-control">
 
+                                <label for="requiredAge">{{__('Minimum age')}}</label>
+                                <input rel="txtTooltip" title="{{__('How old must users be to apply for this vacancy?')}}" data-toggle="tooltip" data-placement="bottom" type="number" min="13" max="100" id="requiredAge" name="requiredAge" class="form-control">
+
+
                                 <div class="form-check mt-4">
                                     <input type="hidden" value="off" name="requireDiscordAccount">
                                     <input class="form-check-input" type="checkbox" value="" id="requireDiscordAccount" name="requireDiscordAccount">

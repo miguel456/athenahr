@@ -70,7 +70,8 @@ class VacancyController extends Controller
                 'discordRoleID' => $request->discordRole,
                 'vacancyFormID' => $request->vacancyFormID,
                 'vacancyCount' => $request->vacancyCount,
-                'requiresDiscord' => $request->requireDiscordAccount == 'on'
+                'requiresDiscord' => $request->requireDiscordAccount == 'on',
+                'requiredAge' => $request->requiredAge
 
             ]);
 
@@ -144,6 +145,7 @@ class VacancyController extends Controller
         $vacancy->vacancyDescription = $request->vacancyDescription;
         $vacancy->vacancyCount = $request->vacancyCount;
         $vacancy->requiresDiscord = $request->requireDiscordAccount == 'on';
+        $vacancy->requiredAge = $request->requiredAge;
 
         $vacancy->save();
 
