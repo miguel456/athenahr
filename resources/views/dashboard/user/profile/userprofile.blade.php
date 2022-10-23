@@ -153,6 +153,13 @@
 
                             <div class="form-group mt-3">
 
+                                <label for="dob">{{__('Date of birth')}}</label>
+                                <input type="text" disabled name="dob" id="dob" class="form-control" value="{{ (is_null($profile->user->dob)) ? __('Not set yet') : __(':dob (:age yrs old)', ['dob' => $profile->user->dob, 'age' => \Carbon\Carbon::parse($profile->user->dob)->age]) }}">
+
+                            </div>
+
+                            <div class="form-group mt-3">
+
                                 <label for="aboutMe">{{__('About me')}}</label>
                                 <textarea name="aboutMe" id="aboutMe" rows="8" class="form-control">{{$profile->profileAboutMe}}</textarea>
                                 <p class="text-muted"><a href="https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet">{{__('Markdown supported')}}</a></p>

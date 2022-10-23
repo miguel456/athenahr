@@ -46,6 +46,10 @@
             <x-alert title="{{ __('Date of birth required to continue') }}" alert-type="warning" icon="fa fa-exclamation-triangle">
                 {{ __('Because you signed up using Discord, your age was not registered in our system. In order to continue applying for this position, please add your date of birth below. Please note that we don\'t accept registrations from users under 13 years of age.') }}
             </x-alert>
+
+            <x-alert title="{{ __('Warning') }}" alert-type="danger" icon="fas fa-user-lock">
+                {{ __('You can\'t change your date of birth after first setting it.') }}
+            </x-alert>
         </div>
     </div>
 
