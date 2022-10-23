@@ -233,6 +233,11 @@ return [
             'url' => '/',
         ],
         [
+            'text' => 'Dashboard',
+            'icon' => 'fas fa-tachometer-alt',
+            'url' => '/dashboard'
+        ],
+        [
             'header' => 'h_applications',
             'can' => 'applications.view.own',
         ],
