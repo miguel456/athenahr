@@ -94,7 +94,7 @@
 
                                 <div class="form-check mt-4">
                                     <input type="hidden" value="off" name="requireDiscordAccount">
-                                    <input class="form-check-input" type="checkbox" value="" id="requireDiscordAccount" name="requireDiscordAccount">
+                                    <input class="form-check-input" type="checkbox" id="requireDiscordAccount" name="requireDiscordAccount">
                                     <label class="text-bold form-check-label" for="requireDiscordAccount">
                                         {{ __('Require a Discord account for users to apply') }}
                                     </label>
