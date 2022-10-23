@@ -227,6 +227,8 @@ Route::group(['prefix' => LaravelLocalization::setLocale(), 'middleware' => ['lo
                 ->name('addPassword');
             Route::patch('/settings/account/unlink-oauth', [UserController::class, 'unlinkDiscordAccount'])
                 ->name('unlink-discord-account');
+            Route::patch('settings/account/add-age', [UserController::class, 'addDob'])
+                ->name('add-dob');
 
 
 

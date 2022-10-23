@@ -25,6 +25,7 @@ use App\Ban;
 use App\Facades\IP;
 use App\Facades\Options;
 use App\Http\Requests\Add2FASecretRequest;
+use App\Http\Requests\AddDobRequest;
 use App\Http\Requests\BanUserRequest;
 use App\Http\Requests\ChangeEmailRequest;
 use App\Http\Requests\ChangePasswordRequest;
@@ -382,6 +383,22 @@ class UserController extends Controller
         return redirect()
             ->back()
             ->with('error', __('This user doesn\'t have a password to reset.'));
+    }
+
+
+    /**
+     * Adds a user's date of birth if they don't have one.
+     *
+     * @param AddDobRequest $request
+     * @return RedirectResponse
+     */
+    public function addDob(AddDobRequest $request) {
+
+        Auth::user()->dob = $request->dob;
+        Auth::user()->save();
+
+        return redirect()
+            ->back();
     }
 
 
