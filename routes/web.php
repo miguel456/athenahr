@@ -98,6 +98,9 @@ Route::group(['prefix' => LaravelLocalization::setLocale(), 'middleware' => ['lo
     Route::get('/accounts/{accountID}/dg/process-delete/{action}', [UserController::class, 'processDeleteConfirmation'])
         ->name('processDeleteConfirmation');
 
+    Route::get('/apply/discord/{vacancySlug}', [ApplicationController::class, 'discordApply'])
+        ->name('discord-apply');
+
     Route::group(['middleware' => ['auth', 'forcelogout', 'passwordexpiration', '2fa', 'verified']], function () {
 
 

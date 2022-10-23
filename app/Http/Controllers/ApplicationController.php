@@ -84,6 +84,13 @@ class ApplicationController extends Controller
     }
 
 
+    public function discordApply(Request $request, $vacancySlug) {
+
+        $request->session()->put('discordApplicationRedirectedSlug', $vacancySlug);
+        return redirect(route('discordRedirect'));
+
+    }
+
     public function renderApplicationForm($vacancySlug)
     {
         try {
