@@ -46,7 +46,7 @@ class UpdateUserRequest extends FormRequest
         return [
             'email' => 'required|email',
             'name' => 'required|string',
-            'uuid' => 'required|max:32|min:32',
+            'uuid' => 'nullable|max:32|min:32',
             'roles' => 'required_without_all',
         ];
     }

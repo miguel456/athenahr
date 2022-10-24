@@ -93,15 +93,7 @@
 
               <div class="col">
 
-                  <!-- DEPRECATED! -->
-                <label for="permissionGroupName">{{__('Permission group')}}</label>
-                <input type="text" class="form-control" value="{{ $vacancy->permissionGroupName }}" id="permissionGroupName" disabled />
-
-              </div>
-
-              <div class="col">
-
-                <label for="discordRoleID">{{__('Discord role ID')}}</label>
+                <label for="discordRoleID">{{__('Comma-separated list of Discord role IDs')}}</label>
                 <input type="text" class="form-control" value="{{ $vacancy->discordRoleID }}" id="discordRoleID" disabled />
 
 
@@ -118,6 +110,18 @@
                 <label for="remainingSlots">{{__('Remaining slots')}}</label>
                 <input type="text" class="form-control" value="{{ $vacancy->vacancyCount }}" id="remainingSlots" name="vacancyCount" />
 
+                  <label for="requiredAge">{{__('Minimum age')}}</label>
+                  <input type="number" min="13" max="100" class="form-control" value="{{ $vacancy->requiredAge }}" id="requiredAge" name="requiredAge" />
+
+
+                  <div class="form-check mt-4">
+                      <input type="hidden" value="off" name="requireDiscordAccount">
+                      <input class="form-check-input" type="checkbox" id="requireDiscordAccount" name="requireDiscordAccount" @if($vacancy->requiresDiscord) checked @endif>
+                      <label class="text-bold form-check-label" for="requireDiscordAccount">
+                          {{ __('Require a Discord account for users to apply') }}
+                      </label>
+                      <p class="text-muted"><i class="fas fa-info-circle"> </i> {{ __('This will redirect users to sign in with Discord before they are allowed to submit the form.') }}</p>
+                  </div>
 
               </div>
 

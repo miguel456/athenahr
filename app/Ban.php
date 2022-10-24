@@ -36,7 +36,7 @@ class Ban extends Model
     ];
 
     public $dates = [
-        'suspendedUntil',
+        'bannedUntil',
     ];
 
     public function user()

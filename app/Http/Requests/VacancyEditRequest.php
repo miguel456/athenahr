@@ -47,6 +47,8 @@ class VacancyEditRequest extends FormRequest
             'vacancyDescription' => 'required|string',
             'vacancyFullDescription' => 'nullable|string',
             'vacancyCount' => 'required|integer|min:1',
+            'requireDiscordAccount' => 'required|string',
+            'requiredAge' => 'required|integer|numeric|min:13|max:100'
         ];
     }
 }
