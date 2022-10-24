@@ -42,10 +42,6 @@ class PermissionSeeder extends Seeder
             ]
         );
 
-        $staff = Role::create([
-            'name' => 'staff'
-        ]);
-
         $reviewer = Role::create(
             [
                 'name' => 'reviewer'
@@ -112,16 +108,13 @@ class PermissionSeeder extends Seeder
             'profiles.view.others'
         ]);
 
-        $staff->givePermissionTo([
-            'reviewer.viewAbsence',
-            'reviewer.requestAbsence',
-            'reviewer.withdrawAbsence',
-        ]);
-
         // Able to view applications and vote on them once they reach the right stage, but not approve applications up to said stage
         $reviewer->givePermissionTo([
             'applications.view.all',
-            'applications.vote'
+            'applications.vote',
+            'reviewer.viewAbsence',
+            'reviewer.requestAbsence',
+            'reviewer.withdrawAbsence',
         ]);
 
         $hiringManager->givePermissionTo('appointments.*', 'applications.*', 'admin.hiring.*');

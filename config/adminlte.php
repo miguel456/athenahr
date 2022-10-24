@@ -230,12 +230,13 @@ return [
         [
             'text' => 'm_home',
             'icon' => 'fas fa-home',
-            'url' => '/',
+            'url' => 'dashboard',
         ],
         [
-            'text' => 'Dashboard',
-            'icon' => 'fas fa-tachometer-alt',
-            'url' => '/dashboard'
+            'text' => 'm_directory',
+            'icon' => 'fas fa-users',
+            'url' => 'users/directory',
+            'can' => 'profiles.view.others',
         ],
         [
             'header' => 'h_applications',
@@ -385,16 +386,16 @@ return [
                 [
                     'text' => 'm_devtools',
                     'icon' => 'fas fa-code',
-                    'route' => 'devTools',
+                    'url' => '/admin/devtools',
                     'can' => 'admin.developertools.use',
                 ],
             ],
         ],
         [
-            'text' => 'App logs',
-            'url' => '/admin/developers/logs',
+            'text' => 'm_s_logs',
+            'url' => '/admin/maintenance/system-logs',
             'icon' => 'fas fa-clipboard-list',
-            'can' => 'admin.developertools.use',
+            'can' => 'admin.maintenance.logs.view',
         ],
     ],
 

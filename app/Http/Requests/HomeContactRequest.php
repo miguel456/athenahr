@@ -4,7 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class SetNewPasswordRequest extends FormRequest
+class HomeContactRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -13,11 +13,7 @@ class SetNewPasswordRequest extends FormRequest
      */
     public function authorize()
     {
-        if (\Auth::user()->hasDiscordConnection()) {
-            return true;
-        }
-
-        return false;
+        return true;
     }
 
     /**
@@ -28,7 +24,9 @@ class SetNewPasswordRequest extends FormRequest
     public function rules()
     {
         return [
-            'newpass' => 'required|string|min:10|confirmed',
+            'email' => 'required|email',
+            'msg' => 'required|string',
+            'captcha' => 'required|string'
         ];
     }
 }

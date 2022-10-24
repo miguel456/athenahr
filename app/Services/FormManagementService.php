@@ -39,7 +39,7 @@ class FormManagementService
 
         $deletable = true;
 
-        if (! is_null($form->vacancies) && $form->vacancies->count() !== 0 || ! is_null($form->responses)) {
+        if (! is_null($form) && ! is_null($form->vacancies) && $form->vacancies->count() !== 0 || ! is_null($form->responses)) {
             $deletable = false;
         }
 

@@ -45,15 +45,11 @@ class PromoteUser
      */
     public function handle(ApplicationApprovedEvent $event)
     {
-        Log::info('User promoted automatically (application approved)', [
-            'user' => $event->application->user->name,
-            'vacancy' => $event->application->response->vacancy->vacancyName,
-            'role' => 'staff'
-        ]);
+        Log::info('User '.$event->application->user->name . 'has just been promoted (application approved)');
 
         $event->application->setStatus('APPROVED');
         $event->application->response->vacancy->decrease();
-        $event->application->user->assignRole('staff');
+        $event->application->user->assignRole('reviewer');
 
         $event->application->user->notify(new ApplicationApproved($event->application));
     }

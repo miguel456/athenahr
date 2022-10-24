@@ -21,7 +21,6 @@
 
 namespace App\Http\Middleware;
 
-use App\Services\AccountSuspensionService;
 use Closure;
 use Illuminate\Support\Facades\Auth;
 
@@ -36,10 +35,10 @@ class ForceLogoutMiddleware
      */
     public function handle($request, Closure $next)
     {
-
-        if ((new AccountSuspensionService())->isSuspended(Auth::user())) {
+        if (Auth::user()->isBanned()) {
             Auth::logout();
-            $request->session()->flash('error', __('Your account is suspended. If you think this was a mistake, please contact an admin.'));
+
+            $request->session()->flash('error', __('Your account is suspended. You will not be able to login or register until the suspension is lifted.'));
 
             return redirect('/');
         }

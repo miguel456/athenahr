@@ -9,13 +9,13 @@
         @if (session()->has('error'))
 
             <script>
-                toastr.error('{{session()->get('error')}}', '{{__('Error')}}')
+                toastr.error('{{session()->get('error')}}', '{{__('messages.global_error')}}')
             </script>
 
         @elseif (session()->has('success'))
 
             <script>
-                toastr.success('{{session()->get('success')}}', '{{__('Success')}}')
+                toastr.success('{{session()->get('success')}}', '{{__('messages.global_success')}}')
             </script>
 
         @endif

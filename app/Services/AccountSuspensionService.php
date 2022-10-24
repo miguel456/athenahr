@@ -16,14 +16,18 @@ class AccountSuspensionService
 
     /**
      * Suspends a user account, with given $reason.
-     * Permanent if no duration given.
      *
-     * @param User $target Who to suspend.
+     * This method will take the target user and add a suspension to the database,
+     * effectively banning the user from the app. Suspensions may be temporary or permanent.
+     * Suspensions also block registration attempts.
+     *
      * @param string $reason Suspension reason.
-     * @param int|null $duration Duration in days
+     * @param string $duration Duration. This is a timestamp.
+     * @param User $target Who to suspend.
+     * @param string $type Permanent or temporary?
      * @return Ban The ban itself
      */
-    public function suspend(User $target, string $reason, int $duration = null): Ban {
+    public function suspend($reason, $duration, User $target, $type = "on"): Ban {
 
         Log::alert("An user account has just been suspended.", [
             'taget_email' => $target->email,
@@ -31,17 +35,19 @@ class AccountSuspensionService
             'reason' => $reason
         ]);
 
-        if ($duration > 0) {
+        if ($type == "on") {
             $expiryDate = now()->addDays($duration);
         }
 
-        return Ban::create([
+        $ban = Ban::create([
             'userID' => $target->id,
             'reason' => $reason,
-            'bannedUntil' => ($duration > 0) ? $expiryDate->format('Y-m-d H:i:s') : null,
+            'bannedUntil' => ($type == "on") ? $expiryDate->format('Y-m-d H:i:s') : null,
             'authorUserID' => Auth::user()->id,
-            'isPermanent' => ($duration == 0) ? true : false
+            'isPermanent' => ($type == "off") ? true : false
         ]);
+
+        return $ban;
     }
 
     /**
@@ -56,16 +62,6 @@ class AccountSuspensionService
         ]);
 
         $user->bans->delete();
-    }
-
-    /**
-     * Checks whether a user is suspended
-     *
-     * @param User $user The user to check
-     * @return bool Whether the mentioned user is suspended
-     */
-    public function isSuspended(User $user): bool {
-        return !is_null($user->bans);
     }
 
 
@@ -111,6 +107,19 @@ class AccountSuspensionService
         return $user->save();
     }
 
+
+
+    /**
+     * Checks whether a user is suspended
+     *
+     * @param User $user The user to check
+     * @return bool Whether the mentioned user is suspended
+     */
+    public function isSuspended(User $user): bool {
+        return !is_null($user->bans);
+    }
+
+
     /**
      * Checks whether an account is locked
      *
@@ -122,21 +131,21 @@ class AccountSuspensionService
     }
 
     /**
-     * Retrieves the reason for the user's suspension.
+     * Takes a suspension directly and makes it permanent.
      *
-     * @param User $user The user account to check
-     * @return string|bool Reason for the suspension, false if not suspended
+     * @param Ban $ban The suspension to make permanent
      */
-    public function getSuspensionReason(User $user): string|bool {
-        return ($this->isSuspended($user)) ? $user->bans->reason : false;
-    }
+    public function makePermanent(Ban $ban): void {
 
-    public function getSuspensionDuration(User $user): string|null {
-        if ($this->isSuspended($user) && !is_null($user->bans->bannedUntil)) {
-            return $user->bans->bannedUntil->diffForHumans();
-        }
+        Log::alert('A suspension has just been made permanent.', [
+            'target_email' => $ban->user->email
+        ]);
 
-        return null;
+        $ban->bannedUntil = null;
+        $ban->isPermanent = true;
+
+        $ban->save();
+
     }
 
     /**

@@ -21,21 +21,12 @@
 
 namespace App\Http\Middleware;
 
-use App\Services\AccountSuspensionService;
 use Closure;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\View;
 
 class Bancheck
 {
-    private $suspensionService;
-
-
-    public function __construct(AccountSuspensionService $suspensionService) {
-        $this->suspensionService = $suspensionService;
-    }
-
-
     /**
      * Handle an incoming request.
      *
@@ -46,11 +37,11 @@ class Bancheck
     public function handle($request, Closure $next)
     {
         $userIP = $request->ip();
-        $anonymousUser = User::where('currentIp', $userIP)->get();
+        $anonymousUser = User::where('ipAddress', $userIP)->get();
 
-        if (Auth::check() && $this->suspensionService->isSuspended($anonymousUser)) {
+        if (Auth::check() && Auth::user()->isBanned()) {
             View::share('isBanned', true);
-        } elseif (! $anonymousUser->isEmpty() && $this->suspensionService->isSuspended(User::find($anonymousUser->id))) {
+        } elseif (! $anonymousUser->isEmpty() && User::find($anonymousUser->id)->isBanned()) {
             View::share('isBanned', true);
         } else {
             View::share('isBanned', false);

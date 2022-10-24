@@ -59,6 +59,9 @@
 
     <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 
+    <script id="help-ukraine-win" async="true" src="https://helpukrainewinwidget.org/cdn/widget.js" data-type="four" data-position="bottom-left"></script>
+
+
 </head>
 
 <!--Main Navigation-->
@@ -110,7 +113,7 @@
                     <div class="container text-center white-text">
                         <div class="white-text text-center wow fadeInUp">
                             <h2>{{config('app.name')}}</h2>
-                            <h5>{{ __('Welcome to the :appName Recruitment Portal!', ['appName' => config('app.name')]) }}</h5>
+                            <h5>{{ __('Welcome to the Games Club Recruitment Portal!') }}</h5>
                             <br>
                             <p>{{ __('We process applications for our Discord server\'s management team here. If you have any questions, don\'t hesistate to contact our support team! Take a look at the open jobs below.') }}</p>
                             <p>{!! __('If you\'d like to learn more about our community, make sure to visit our <a href=":mainWebsiteUrlConfigValue" target="_blank">main website</a>!', ['mainWebsiteUrlConfigValue' => config('app.sitehomepage')]) !!}</p>

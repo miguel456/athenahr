@@ -40,6 +40,6 @@ class Form extends Model
 
     public function responses()
     {
-        return $this->belongsTo('App\Response', 'id', 'responseFormID');
+        return $this->belongsTo('App\Response', 'id', 'id');
     }
 }
