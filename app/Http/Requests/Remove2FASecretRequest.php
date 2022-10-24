@@ -44,7 +44,6 @@ class Remove2FASecretRequest extends FormRequest
     {
         return [
             'currentPassword' => 'required|current_password',
-            'consent' => 'required|accepted',
         ];
     }
 }

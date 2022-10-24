@@ -70,6 +70,7 @@ class EventServiceProvider extends ServiceProvider
         'App\Events\UserBannedEvent' => [
             'App\Listeners\OnUserBanned',
         ],
+
     ];
 
     /**

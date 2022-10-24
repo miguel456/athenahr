@@ -22,6 +22,7 @@
 use App\Http\Controllers\AbsenceController;
 use App\Http\Controllers\ApplicationController;
 use App\Http\Controllers\AppointmentController;
+use App\Http\Controllers\Auth\DiscordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\TwofaController;
 use App\Http\Controllers\BanController;
@@ -78,10 +79,10 @@ Route::group(['prefix' => LaravelLocalization::setLocale(), 'middleware' => ['lo
             ->name('verify2FA');
 
 
-        Route::get('/auth/redirect/discord', [LoginController::class, 'discordRedirect'])
+        Route::get('/redirect/discord', [DiscordController::class, 'discordRedirect'])
             ->name('discordRedirect');
 
-        Route::get('/auth/callback/discord', [LoginController::class, 'discordCallback'])
+        Route::get('/callback/discord', [DiscordController::class, 'discordCallback'])
             ->name('discordCallback');
 
     });
@@ -97,6 +98,9 @@ Route::group(['prefix' => LaravelLocalization::setLocale(), 'middleware' => ['lo
     Route::get('/accounts/{accountID}/dg/process-delete/{action}', [UserController::class, 'processDeleteConfirmation'])
         ->name('processDeleteConfirmation');
 
+    Route::get('/apply/discord/{vacancySlug}', [ApplicationController::class, 'discordApply'])
+        ->name('discord-apply');
+
     Route::group(['middleware' => ['auth', 'forcelogout', 'passwordexpiration', '2fa', 'verified']], function () {
 
 
@@ -106,9 +110,6 @@ Route::group(['prefix' => LaravelLocalization::setLocale(), 'middleware' => ['lo
             Route::get('/dashboard', [DashboardController::class, 'index'])
             ->name('dashboard')
             ->middleware('eligibility');
-
-            Route::get('users/directory', [ProfileController::class, 'index'])
-                ->name('directory');
 
             Route::resource('teams', TeamController::class);
 
@@ -192,6 +193,7 @@ Route::group(['prefix' => LaravelLocalization::setLocale(), 'middleware' => ['lo
 
         // Further locking down the profile section by adding the middleware to everything but the required routes
         Route::group(['prefix' => '/profile'], function () {
+
             Route::get('/settings', [ProfileController::class, 'showProfile'])
                 ->name('showProfileSettings')
                 ->middleware('passwordredirect');
@@ -204,6 +206,13 @@ Route::group(['prefix' => LaravelLocalization::setLocale(), 'middleware' => ['lo
                 ->name('showSingleProfile')
                 ->middleware('passwordredirect');
 
+            Route::post('user/profile', [ProfileController::class, 'createProfile'])
+                ->name('createProfile')
+                ->middleware('passwordredirect');
+
+            Route::delete('user/profile', [ProfileController::class, 'deleteProfile'])
+                ->name('deleteProfile')
+                ->middleware('passwordredirect');
 
 
             Route::get('/settings/account', [UserController::class, 'showAccount'])
@@ -212,6 +221,14 @@ Route::group(['prefix' => LaravelLocalization::setLocale(), 'middleware' => ['lo
 
             Route::patch('/settings/account/change-password', [UserController::class, 'changePassword'])
                 ->name('changePassword');
+
+
+            Route::patch('/settings/account/add-password', [UserController::class, 'setPassword'])
+                ->name('addPassword');
+            Route::patch('/settings/account/unlink-oauth', [UserController::class, 'unlinkDiscordAccount'])
+                ->name('unlink-discord-account');
+            Route::patch('settings/account/add-age', [UserController::class, 'addDob'])
+                ->name('add-dob');
 
 
 
@@ -283,17 +300,27 @@ Route::group(['prefix' => LaravelLocalization::setLocale(), 'middleware' => ['lo
             Route::patch('settings/game/update', [OptionsController::class, 'saveGameIntegration'])
                 ->name('saveGameIntegration');
 
-            Route::post('players/ban/{user}', [BanController::class, 'insert'])
+
+            Route::post('accounts/suspend/{user}', [UserController::class, 'suspend'])
                 ->name('banUser');
 
-            Route::delete('players/unban/{user}', [BanController::class, 'delete'])
+            Route::delete('accounts/unsuspend/{user}', [UserController::class, 'unsuspend'])
                 ->name('unbanUser');
 
-            Route::delete('players/delete/{user}', [UserController::class, 'delete'])
+            Route::delete('accounts/delete/{user}', [UserController::class, 'delete'])
                 ->name('deleteUser');
 
-            Route::patch('players/update/{user}', [UserController::class, 'update'])
+            Route::patch('accounts/force-reset/{user}', [UserController::class, 'forcePasswordReset'])
+                ->name('force-reset-user');
+
+            Route::patch('accounts/reset-twofa/{user}', [UserController::class, 'reset2FASecret'])
+                ->name('reset-twofa');
+
+            Route::patch('accounts/update/{user}', [UserController::class, 'update'])
                 ->name('updateUser');
+
+            Route::get('accounts/manage/{user}', [UserController::class, 'showAcocuntManagement'])
+                ->name('manageUser');
 
             Route::get('positions', [VacancyController::class, 'index'])
                 ->name('showPositions');
@@ -335,7 +362,7 @@ Route::group(['prefix' => LaravelLocalization::setLocale(), 'middleware' => ['lo
                 ->name('updateForm');
 
 
-            Route::group(['prefix' => 'devtools'], function () {
+            Route::group(['prefix' => 'developers'], function () {
 
                 Route::get('/', [DevToolsController::class, 'index'])
                     ->name('devTools');
@@ -351,7 +378,10 @@ Route::group(['prefix' => LaravelLocalization::setLocale(), 'middleware' => ['lo
                     ->name('devForceEvaluateVotes');
 
                 Route::delete('/suspensions/purge-expired', [DevToolsController::class, 'purgeSuspensions'])
-                    ->name('devPurgeExpired');
+                    ->name('devPurgeExpiredSuspensions');
+
+                Route::delete('/absences/purge-expired', [DevToolsController::class, 'endAbsencesNow'])
+                    ->name('devPurgeExpiredAbsences');
 
             });
 
