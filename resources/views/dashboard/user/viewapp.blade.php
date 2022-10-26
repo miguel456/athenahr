@@ -484,7 +484,7 @@
                 @if($application->user->avatarPreference == 'gravatar')
                     <img class="profile-user-img img-fluid img-circle" src="https://gravatar.com/avatar/{{md5(Auth::user()->email)}}" alt="{{__("User profile picture")}}">
                 @else
-                    <img class="profile-user-img img-fluid img-circle" src="https://crafatar.com/avatars/{{Auth::user()->uuid}}" alt="{{__("User profile picture")}}>
+                    <img class="profile-user-img img-fluid img-circle" src="https://crafatar.com/avatars/{{Auth::user()->uuid}}" alt="{{__("User profile picture")}}">
                 @endif
             </div>
 
@@ -512,7 +512,7 @@
 
                         <div class="col text-right">
 
-                            <p class="text-sm text-muted"><span id="charcount">0</span>/600 {{__(' max characters')}}</p>
+                            <p class="text-sm text-muted">{!! __('<span id="charcount">0</span>/600  max characters') !!}</p>
 
                         </div>
 
