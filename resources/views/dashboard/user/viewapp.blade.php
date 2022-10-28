@@ -161,6 +161,8 @@
                                 <p><b>{{ __('Discord tag: ') }}</b><i class="fab fa-discord"> </i> {{ __(':discordUsername (Connected account)', ['discordUsername' => $application->user->username]) }} </p>
                             @endif
 
+                            <p><b>{{ __('Age: ') }}</b>{{ __(':age years old', ['age' => \Carbon\Carbon::parse($application->user->dob)->age]) }}</p>
+
                             @if (Auth::user()->hasRole('hiringManager'))
                                 <p><b>{{__('Applicant IP Address')}}</b> <span class="badge badge-primary">{{ (!$shouldCollect) ? __('0.0.0.0 (censored)') : $application->user->registrationIp }}</span></p>
                             @endif
@@ -484,7 +486,7 @@
                 @if($application->user->avatarPreference == 'gravatar')
                     <img class="profile-user-img img-fluid img-circle" src="https://gravatar.com/avatar/{{md5(Auth::user()->email)}}" alt="{{__("User profile picture")}}">
                 @else
-                    <img class="profile-user-img img-fluid img-circle" src="https://crafatar.com/avatars/{{Auth::user()->uuid}}" alt="{{__("User profile picture")}}>
+                    <img class="profile-user-img img-fluid img-circle" src="https://crafatar.com/avatars/{{Auth::user()->uuid}}" alt="{{__("User profile picture")}}">
                 @endif
             </div>
 
@@ -512,7 +514,7 @@
 
                         <div class="col text-right">
 
-                            <p class="text-sm text-muted"><span id="charcount">0</span>/600 {{__(' max characters')}}</p>
+                            <p class="text-sm text-muted">{!! __('<span id="charcount">0</span>/600  max characters') !!}</p>
 
                         </div>
 

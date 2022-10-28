@@ -124,7 +124,7 @@ class PermissionSeeder extends Seeder
             'applications.vote'
         ]);
 
-        $hiringManager->givePermissionTo('appointments.*', 'applications.*', 'admin.hiring.*');
+        $hiringManager->givePermissionTo('admin.viewAllAbsences', 'admin.manageAbsences', 'appointments.*', 'applications.*', 'admin.hiring.*');
 
         $admin->givePermissionTo([
             'appointments.*',
@@ -134,8 +134,6 @@ class PermissionSeeder extends Seeder
             'admin.notificationsettings.*',
             'profiles.view.others',
             'profiles.edit.others',
-            'admin.viewAllAbsences',
-            'admin.manageAbsences',
         ]);
     }
 }

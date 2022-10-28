@@ -271,6 +271,11 @@
 
                     <div class="row">
                         <div class="col">
+                            <label for="uage">{{ __(' Age') }}</label>
+                            <input id="uage" class="form-control" type="text" value="{{ (is_null($user->dob)) ? __('Age not provided yet') : __(':age years old', ['age' => \Carbon\Carbon::parse($user->dob)->age]) }}" disabled>
+                        </div>
+
+                        <div class="col">
                             <label for="uregdate">{{ __(' Registered at') }}</label>
                             <input id="uregdate" class="form-control" type="text" value="{{ $user->created_at }} ({{ $user->created_at->diffForHumans() }})" disabled>
                         </div>
