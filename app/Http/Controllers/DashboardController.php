@@ -32,9 +32,9 @@ class DashboardController extends Controller
 
     public function index()
     {
-        $totalPeerReview = Application::where('applicationStatus', 'STAGE_PEERAPPROVAL')->get()->count();
-        $totalNewApplications = Application::where('applicationStatus', 'STAGE_SUBMITTED')->get()->count();
-        $totalDenied = Application::where('applicationStatus', 'DENIED')->get()->count();
+        $totalPeerReview = Application::where('applicationStatus', 'STAGE_PEERAPPROVAL')->count();
+        $totalNewApplications = Application::where('applicationStatus', 'STAGE_SUBMITTED')->count();
+        $totalDenied = Application::where('applicationStatus', 'DENIED')->count();
         $vacancies = Vacancy::where('vacancyStatus', '<>', 'CLOSED')->get();
 
         $totalDeniedSingle = Application::where([
@@ -50,7 +50,7 @@ class DashboardController extends Controller
         return view('dashboard.dashboard')
             ->with([
                 'vacancies' => $vacancies,
-                'totalUserCount' => User::all()->count(),
+                'totalUserCount' => User::count(),
                 'totalDenied' => $totalDenied,
                 'totalPeerReview' => $totalPeerReview,
                 'totalNewApplications' => $totalNewApplications,

@@ -76,7 +76,7 @@ class UserController extends Controller
             ->with([
                 'users' => User::with('roles')->paginate('6'),
                 'numUsers' => count(User::all()),
-                'bannedUserCount' => Ban::all()->count(),
+                'bannedUserCount' => Ban::count(),
             ]);
     }
 
@@ -106,7 +106,7 @@ class UserController extends Controller
             ->with([
                 'users' => $matchingUsers,
                 'numUsers' => count(User::all()),
-                'bannedUserCount' => Ban::all()->count(),
+                'bannedUserCount' => Ban::count(),
             ]);
         } else {
             $request->session()->flash('error', __('Your search term did not return any results.'));
