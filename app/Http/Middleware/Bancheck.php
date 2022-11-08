@@ -22,13 +22,14 @@
 namespace App\Http\Middleware;
 
 use App\Services\AccountSuspensionService;
+use App\User;
 use Closure;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\View;
 
 class Bancheck
 {
-    private $suspensionService;
+    private AccountSuspensionService $suspensionService;
 
 
     public function __construct(AccountSuspensionService $suspensionService) {
