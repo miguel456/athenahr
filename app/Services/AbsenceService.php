@@ -174,7 +174,7 @@ class AbsenceService
     {
         foreach (Absence::all() as $absence)
         {
-            if (!Carbon::parse($absence->predicted_end)->isFuture()) {
+            if (!Carbon::parse($absence->predicted_end)->isFuture() && $absence->status !== 'ENDED') {
                 $this->endAbsence($absence);
             }
         }
