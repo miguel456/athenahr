@@ -57,9 +57,12 @@ class AbsenceService
             'status' => 'PENDING',
         ]);
 
-        foreach(User::role('admin')->get() as $admin) {
-            $admin->notify(new NewAbsenceRequest($absence));
-        }
+        User::whereHas('roles', function ($q) {
+            $q->where('name', 'admin');
+        })->get()->each(function ($user, $key) use ($absence) {
+            $user->notify((new NewAbsenceRequest($absence)));
+        });
+
 
         Log::info('Processing new leave of absence request.', [
             'requesting_user' => $requester->email,
