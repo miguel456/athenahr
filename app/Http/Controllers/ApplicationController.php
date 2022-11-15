@@ -56,23 +56,17 @@ class ApplicationController extends Controller
     {
         $this->authorize('view', $application);
 
-        if (!is_null($application)) {
-            return view('dashboard.user.viewapp')
-                ->with(
-                    [
-                        'application' => $application,
-                        'comments' => $application->comments,
-                        'structuredResponses' => json_decode($application->response->responseData, true),
-                        'formStructure' => $application->response->form,
-                        'vacancy' => $application->response->vacancy,
-                        'canVote' => $this->applicationService->canVote($application->votes),
-                    ]
-                );
-        } else {
-            $request->session()->flash('error', __('The application you requested could not be found.'));
-        }
-
-        return redirect()->back();
+        return view('dashboard.user.viewapp')
+            ->with(
+                [
+                    'application' => $application,
+                    'comments' => $application->comments,
+                    'structuredResponses' => json_decode($application->response->responseData, true),
+                    'formStructure' => $application->response->form,
+                    'vacancy' => $application->response->vacancy,
+                    'canVote' => $this->applicationService->canVote($application->votes),
+                ]
+            );
 
     }
 

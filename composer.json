@@ -10,7 +10,9 @@
     "require": {
         "php": "^8.0",
         "ext-json": "*",
+        "barryvdh/laravel-translation-manager": "^0.6.3",
         "doctrine/dbal": "^2.10",
+        "enlightn/enlightn": "^2.1",
         "fruitcake/laravel-cors": "^2.1",
         "geo-sot/laravel-env-editor": "^1.1.0",
         "graham-campbell/markdown": "14.0.x-dev",
@@ -23,6 +25,7 @@
         "laravel/socialite": "^5.5",
         "laravel/tinker": "^2.0",
         "laravel/ui": "^3.0",
+        "larswiegers/laravel-translations-checker": "^0.2.0",
         "mcamara/laravel-localization": "^1.7",
         "mpociot/teamwork": "^7.0",
         "opcodesio/log-viewer": "^1.2",
