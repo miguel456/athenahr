@@ -60,7 +60,7 @@ class AbsenceService
         User::whereHas('roles', function ($q) {
             $q->where('name', 'admin');
         })->get()->each(function ($user, $key) use ($absence) {
-            if ($user->isNot($absence->requester->id)) {
+            if ($user->isNot($absence->requester)) {
                 $user->notify((new NewAbsenceRequest($absence)));
             }
         });
