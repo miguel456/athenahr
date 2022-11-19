@@ -23,11 +23,8 @@ use App\Http\Controllers\AbsenceController;
 use App\Http\Controllers\ApplicationController;
 use App\Http\Controllers\AppointmentController;
 use App\Http\Controllers\Auth\DiscordController;
-use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\TwofaController;
-use App\Http\Controllers\BanController;
 use App\Http\Controllers\CommentController;
-use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DevToolsController;
 use App\Http\Controllers\FormController;
@@ -40,7 +37,6 @@ use App\Http\Controllers\VacancyController;
 use App\Http\Controllers\VoteController;
 use App\Http\Controllers\OptionsController;
 use App\Http\Controllers\SecuritySettingsController;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Route;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 
@@ -90,10 +86,6 @@ Route::group(['prefix' => LaravelLocalization::setLocale(), 'middleware' => ['lo
     Route::get('/', [HomeController::class, 'index'])
         ->name('home')
         ->middleware('eligibility');
-
-
-    Route::post('/form/contact', [ContactController::class, 'create'])
-        ->name('sendSubmission');
 
     Route::get('/accounts/{accountID}/dg/process-delete/{action}', [UserController::class, 'processDeleteConfirmation'])
         ->name('processDeleteConfirmation');
