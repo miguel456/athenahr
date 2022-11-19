@@ -167,12 +167,16 @@ class AbsenceService
         return $absence->delete();
     }
 
-
-    public function endExpired()
+    /**
+     * End all expired absences in the application
+     * @return void
+     */
+    public function endExpired(): void
     {
         foreach (Absence::all() as $absence)
         {
-            if (!Carbon::parse($absence->predicted_end)->isFuture() && $absence->isActionable()) {
+            // tell the absence we want to check for cancelability
+            if (!Carbon::parse($absence->predicted_end)->isFuture() && $absence->isActionable(true)) {
                 $this->endAbsence($absence);
             }
         }
