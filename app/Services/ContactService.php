@@ -1,8 +1,6 @@
 <?php
 
-
 namespace App\Services;
-
 
 use App\Exceptions\FailedCaptchaException;
 use App\Notifications\NewContact;
@@ -11,7 +9,6 @@ use Illuminate\Support\Facades\Http;
 
 class ContactService
 {
-
     /**
      * Sends a message to all admins.
      *
@@ -42,6 +39,4 @@ class ContactService
             }
         }
     }
-
-
 }

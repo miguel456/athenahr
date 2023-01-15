@@ -21,15 +21,12 @@
 
 namespace App\Http\Controllers\Auth;
 
-use App\Http\Controllers\Controller;
-use App\Profile;
-use App\Services\AccountSuspensionService;
-use App\User;
-use App\Facades\Options;
 use App\Facades\IP;
+use App\Facades\Options;
+use App\Http\Controllers\Controller;
+use App\User;
 use Illuminate\Foundation\Auth\RegistersUsers;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 
 class RegisterController extends Controller
@@ -74,8 +71,7 @@ class RegisterController extends Controller
     {
         $password = ['required', 'string', 'confirmed'];
 
-        switch (Options::getOption('pw_security_policy'))
-        { // this could be better structured, switch doesn't feel right
+        switch (Options::getOption('pw_security_policy')) { // this could be better structured, switch doesn't feel right
             case 'off':
                 $password = ['required', 'string', 'confirmed'];
                 break;
@@ -102,7 +98,7 @@ class RegisterController extends Controller
             'dob.before' => __('You must be 13 years of age or older in order to sign up for an account.'),
             'dob.required' => __('Please enter your date of birth.'),
             'uuid.required' => __('Please enter a valid (and Premium) Minecraft username! We do not support cracked users.'),
-            'acceptTerms.required' => __('Please accept the Community Guidelines, Terms of Service and Privacy Policy to continue.')
+            'acceptTerms.required' => __('Please accept the Community Guidelines, Terms of Service and Privacy Policy to continue.'),
         ]);
     }
 
@@ -117,13 +113,13 @@ class RegisterController extends Controller
         $ip = IP::shouldCollect() ? request()->ip() : '0.0.0.0';
 
         $user = User::create([
-            'uuid' => $data['uuid'] ?? "disabled",
+            'uuid' => $data['uuid'] ?? 'disabled',
             'name' => $data['name'],
             'email' => $data['email'],
             'password' => Hash::make($data['password']),
             'registrationIp' => $ip,
             'currentIp' => $ip,
-            'dob' => $data['dob']
+            'dob' => $data['dob'],
         ]);
 
         $user->assignRole('user');

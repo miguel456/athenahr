@@ -28,7 +28,7 @@ class SaveSecuritySettings extends FormRequest
             'graceperiod' => 'required|integer',
             'pwExpiry' => 'required|integer',
             'enforce2fa' => 'required|boolean',
-            'requirePMC' => 'required|boolean' 
+            'requirePMC' => 'required|boolean',
         ];
     }
 }

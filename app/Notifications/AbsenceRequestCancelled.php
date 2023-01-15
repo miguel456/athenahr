@@ -44,13 +44,13 @@ class AbsenceRequestCancelled extends Notification implements ShouldQueue
     public function toMail($notifiable)
     {
         return (new MailMessage)
-                ->greeting('Hi ' . $notifiable->name . ',')
+                ->greeting('Hi '.$notifiable->name.',')
                 ->from(config('notification.sender.address'), config('notification.sender.name'))
                 ->subject(config('app.name').' - absence request cancelled')
                 ->line("This notification confirms that your recent Leave of Absence from {$this->absence->created_at} has just been cancelled by you.")
                 ->line('Please note that any inactivity will be counted in our activity metrics. You may also make a new request if you wish.')
                 ->action('Send new request', url(route('absences.create')))
-                ->salutation('The team at ' . config('app.name'));
+                ->salutation('The team at '.config('app.name'));
     }
 
     /**

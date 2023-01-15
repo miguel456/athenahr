@@ -22,7 +22,6 @@
 namespace App\Http\Controllers;
 
 use App\Ban;
-use App\Facades\IP;
 use App\Facades\Options;
 use App\Http\Requests\Add2FASecretRequest;
 use App\Http\Requests\AddDobRequest;
@@ -44,7 +43,6 @@ use App\Services\AccountSuspensionService;
 use App\Services\DiscordService;
 use App\Traits\DisablesFeatures;
 use App\Traits\HandlesAccountDeletion;
-use App\Traits\ReceivesAccountTokens;
 use App\User;
 use Google2FA;
 use Illuminate\Contracts\Foundation\Application;
@@ -61,11 +59,11 @@ class UserController extends Controller
 {
     use HandlesAccountDeletion, DisablesFeatures;
 
-
     /**
      * Shows list of users
      *
      * @return \Illuminate\Contracts\Foundation\Application|\Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View
+     *
      * @throws \Illuminate\Auth\Access\AuthorizationException
      */
     public function showUsers()
@@ -80,13 +78,14 @@ class UserController extends Controller
             ]);
     }
 
-
     /**
      * Searches for a player with the given search query.
      *
      * @deprecated Until Algolia implementation
-     * @param SearchPlayerRequest $request
+     *
+     * @param  SearchPlayerRequest  $request
      * @return \Illuminate\Contracts\Foundation\Application|\Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View|\Illuminate\Http\RedirectResponse|\Illuminate\Routing\Redirector
+     *
      * @throws \Illuminate\Auth\Access\AuthorizationException
      */
     public function showPlayersLike(SearchPlayerRequest $request)
@@ -115,12 +114,12 @@ class UserController extends Controller
         }
     }
 
-
     /**
      * Shows the user account's settings page
      *
-     * @param Request $request
+     * @param  Request  $request
      * @return \Illuminate\Contracts\Foundation\Application|\Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View
+     *
      * @throws \PragmaRX\Google2FA\Exceptions\IncompatibleWithGoogleAuthenticatorException
      * @throws \PragmaRX\Google2FA\Exceptions\InvalidCharactersException
      * @throws \PragmaRX\Google2FA\Exceptions\SecretKeyTooShortException
@@ -138,9 +137,9 @@ class UserController extends Controller
             }
 
             $QRCode = Google2FA::getQRCodeInline(
-              config('app.name'),
-              $request->user()->email,
-              $twoFactorSecret
+                config('app.name'),
+                $request->user()->email,
+                $twoFactorSecret
             );
         }
 
@@ -149,19 +148,18 @@ class UserController extends Controller
             ->with('twofaQRCode', $QRCode);
     }
 
-
     /**
      * Show account management screen
      *
-     * @param AccountSuspensionService $suspensionService
-     * @param Request $request
-     * @param User $user
+     * @param  AccountSuspensionService  $suspensionService
+     * @param  Request  $request
+     * @param  User  $user
      * @return \Illuminate\Contracts\Foundation\Application|\Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View
+     *
      * @throws \Illuminate\Auth\Access\AuthorizationException
      */
     public function showAcocuntManagement(AccountSuspensionService $suspensionService, Request $request, User $user)
     {
-
         $this->authorize('adminEdit', $user);
 
         $systemRoles = Role::all()->pluck('name')->all();
@@ -179,7 +177,7 @@ class UserController extends Controller
 
         return view('dashboard.user.manage')
             ->with([
-               'user' =>  $user,
+                'user' => $user,
                 'roles' => $roleList,
                 'isVerified' => $user->isVerified(),
                 'isLocked' => $suspensionService->isLocked($user),
@@ -190,15 +188,16 @@ class UserController extends Controller
                 'suspensionReason' => $suspensionService->getSuspensionReason($user),
                 'suspensionDuration' => $suspensionService->getSuspensionDuration($user),
                 'has2FA' => $user->has2FA(),
-                'applications' => $user->applications()->get()
+                'applications' => $user->applications()->get(),
             ]);
     }
 
     /**
      * Log out other sessions for the current user
      *
-     * @param FlushSessionsRequest $request
+     * @param  FlushSessionsRequest  $request
      * @return \Illuminate\Http\RedirectResponse
+     *
      * @throws \Illuminate\Auth\AuthenticationException
      */
     public function flushSessions(FlushSessionsRequest $request)
@@ -208,23 +207,21 @@ class UserController extends Controller
 
         Auth::logoutOtherDevices($request->currentPasswordFlush);
         Log::notice('User '.Auth::user()->name.' has logged out other devices in their account',
-        [
-            'originIPAddress' => $request->ip(),
-            'userID' => Auth::user()->id,
-            'timestamp' => now(),
-        ]);
+            [
+                'originIPAddress' => $request->ip(),
+                'userID' => Auth::user()->id,
+                'timestamp' => now(),
+            ]);
 
         $request->session()->flash('success', __('Successfully logged out other devices. Remember to change your password if you think you\'ve been compromised.'));
 
         return redirect()->back();
     }
 
-
-
     /**
      * Change the current user's password
      *
-     * @param ChangePasswordRequest $request
+     * @param  ChangePasswordRequest  $request
      * @return \Illuminate\Http\RedirectResponse|void
      */
     public function changePassword(ChangePasswordRequest $request)
@@ -255,17 +252,15 @@ class UserController extends Controller
         }
     }
 
-
     /**
      * Sets a new password for the user.
      *
-     * @param SetNewPasswordRequest $request
+     * @param  SetNewPasswordRequest  $request
      * @return Application|RedirectResponse|Redirector
      */
-    public function setPassword(SetNewPasswordRequest $request) {
-
-        if (!Auth::user()->hasPassword()) {
-
+    public function setPassword(SetNewPasswordRequest $request)
+    {
+        if (! Auth::user()->hasPassword()) {
             Auth::user()->password = Hash::make($request->newpass);
             Auth::user()->save();
 
@@ -281,12 +276,11 @@ class UserController extends Controller
             ->with('error', __('Your account already has a password.'));
     }
 
-
     /**
      * Sets a user's password and removes their discord information from storage
      *
-     * @param User $user
-     * @param SetNewPasswordRequest $request
+     * @param  User  $user
+     * @param  SetNewPasswordRequest  $request
      * @return \Illuminate\Contracts\Foundation\Application|\Illuminate\Http\RedirectResponse|\Illuminate\Routing\Redirector
      */
     public function unlinkDiscordAccount(Request $request, DiscordService $discordService)
@@ -295,40 +289,39 @@ class UserController extends Controller
             try {
                 $discordService->revokeAccountTokens(Auth::user());
                 Log::warning('Revoking social account tokens, user initiated', [
-                    'user' => Auth::user()->email
+                    'user' => Auth::user()->email,
                 ]);
             } catch (RequestException $requestException) {
-
                 if ($requestException->getCode() == 401) {
                     return redirect(route('discordRedirect'));
                 }
 
                 Log::error('Error while trying to revoke Discord credentials', [$requestException->getMessage()]);
+
                 return redirect()
                     ->back()
                     ->with('error', __('An unknown error ocurred. Please try again later.'));
             }
 
             $request->session()->flash('success', __('Discord account unlinked successfully. Link it again by re-authorizing the app with the same account in the login screen, or through your account settings.'));
+
             return redirect()->back();
         }
 
         return redirect()
             ->back()
             ->with('error', __('Please set a password for your account first before trying to unlink Discord.'));
-
     }
-
 
     /**
      * Change the current user's email address
      *
-     * @param ChangeEmailRequest $request
+     * @param  ChangeEmailRequest  $request
      * @return \Illuminate\Http\RedirectResponse
      */
     public function changeEmail(ChangeEmailRequest $request)
     {
-       $this->disable();
+        $this->disable();
 
         $user = User::find(Auth::user()->id);
 
@@ -351,16 +344,16 @@ class UserController extends Controller
         return redirect()->back();
     }
 
-
     /**
      * Removes the user's password and notifies them.
      *
-     * @param User $user The user to remove the password for
+     * @param  User  $user The user to remove the password for
      * @return \Illuminate\Http\RedirectResponse
+     *
      * @throws \Illuminate\Auth\Access\AuthorizationException
      */
-    public function forcePasswordReset(User $user) {
-
+    public function forcePasswordReset(User $user)
+    {
         $this->authorize('adminEdit', $user);
 
         if ($user->hasPassword()) {
@@ -369,10 +362,9 @@ class UserController extends Controller
             $user->password = null;
             $user->save();
 
-
-            Log::alert("Removed account password", [
+            Log::alert('Removed account password', [
                 'target' => $user,
-                'actor' => Auth::user()
+                'actor' => Auth::user(),
             ]);
 
             return redirect()
@@ -385,15 +377,14 @@ class UserController extends Controller
             ->with('error', __('This user doesn\'t have a password to reset.'));
     }
 
-
     /**
      * Adds a user's date of birth if they don't have one.
      *
-     * @param AddDobRequest $request
+     * @param  AddDobRequest  $request
      * @return RedirectResponse
      */
-    public function addDob(AddDobRequest $request) {
-
+    public function addDob(AddDobRequest $request)
+    {
         Auth::user()->dob = $request->dob;
         Auth::user()->save();
 
@@ -401,13 +392,13 @@ class UserController extends Controller
             ->back();
     }
 
-
     /**
      * Delete the given user's account
      *
-     * @param DeleteUserRequest $request
-     * @param User $user
+     * @param  DeleteUserRequest  $request
+     * @param  User  $user
      * @return \Illuminate\Http\RedirectResponse
+     *
      * @throws \Illuminate\Auth\Access\AuthorizationException
      */
     public function delete(DeleteUserRequest $request, User $user)
@@ -426,13 +417,13 @@ class UserController extends Controller
         return redirect()->route('registeredPlayerList');
     }
 
-
     /**
      * Update a given user's details
      *
-     * @param UpdateUserRequest $request
-     * @param User $user
+     * @param  UpdateUserRequest  $request
+     * @param  User  $user
      * @return \Illuminate\Http\RedirectResponse
+     *
      * @throws \Illuminate\Auth\Access\AuthorizationException
      */
     public function update(UpdateUserRequest $request, User $user)
@@ -470,12 +461,12 @@ class UserController extends Controller
         return redirect()->back();
     }
 
-
     /**
      * Generate and add a 2FA secret for the current user
      *
-     * @param Add2FASecretRequest $request
+     * @param  Add2FASecretRequest  $request
      * @return \Illuminate\Http\RedirectResponse
+     *
      * @throws \PragmaRX\Google2FA\Exceptions\IncompatibleWithGoogleAuthenticatorException
      * @throws \PragmaRX\Google2FA\Exceptions\InvalidCharactersException
      * @throws \PragmaRX\Google2FA\Exceptions\SecretKeyTooShortException
@@ -522,11 +513,10 @@ class UserController extends Controller
         return redirect()->back();
     }
 
-
     /**
      * Remove the current user's two factor secret key
      *
-     * @param Remove2FASecretRequest $request
+     * @param  Remove2FASecretRequest  $request
      * @return \Illuminate\Http\RedirectResponse
      */
     public function remove2FASecret(Remove2FASecretRequest $request)
@@ -544,15 +534,15 @@ class UserController extends Controller
         return redirect()->back();
     }
 
-
     /**
      * Remove the given user's two factor secret key
      *
-     * @param Reset2FASecretRequest $request
-     * @param User $user
+     * @param  Reset2FASecretRequest  $request
+     * @param  User  $user
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function reset2FASecret(Reset2FASecretRequest $request, User $user) {
+    public function reset2FASecret(Reset2FASecretRequest $request, User $user)
+    {
         // note: could invalidate other sessions for increased security
         if ($user->has2FA()) {
             Log::warning('SECURITY: Disabling two factor authentication (admin initiated)', [
@@ -580,10 +570,11 @@ class UserController extends Controller
     /**
      * Suspend the given user
      *
-     * @param AccountSuspensionService $suspensionService
-     * @param BanUserRequest $request
-     * @param User $user
+     * @param  AccountSuspensionService  $suspensionService
+     * @param  BanUserRequest  $request
+     * @param  User  $user
      * @return \Illuminate\Http\RedirectResponse
+     *
      * @throws \Illuminate\Auth\Access\AuthorizationException
      */
     public function suspend(AccountSuspensionService $suspensionService, BanUserRequest $request, User $user)
@@ -591,17 +582,15 @@ class UserController extends Controller
         $this->authorize('create', [Ban::class, $user]);
         $this->disable();
 
-        if ($suspensionService->isSuspended($user))
-        {
+        if ($suspensionService->isSuspended($user)) {
             return redirect()
                 ->back()
                 ->with('error', __('Account already suspended.'));
         }
 
-        if ($request->suspensionType = "on") {
+        if ($request->suspensionType = 'on') {
             $suspensionService->suspend($user, $request->reason, $request->duration);
-        }
-        else {
+        } else {
             $suspensionService->suspend($user, $request->reason);
         }
 
@@ -611,10 +600,11 @@ class UserController extends Controller
     /**
      * Unsuspend the given user
      *
-     * @param AccountSuspensionService $suspensionService
-     * @param Request $request
-     * @param User $user
+     * @param  AccountSuspensionService  $suspensionService
+     * @param  Request  $request
+     * @param  User  $user
      * @return \Illuminate\Http\RedirectResponse
+     *
      * @throws \Illuminate\Auth\Access\AuthorizationException
      */
     public function unsuspend(AccountSuspensionService $suspensionService, Request $request, User $user)
@@ -623,15 +613,12 @@ class UserController extends Controller
         $this->disable();
 
         if ($suspensionService->isSuspended($user)) {
-
             $suspensionService->unsuspend($user);
             $request->session()->flash('success', __('Account unsuspended successfully!'));
-
         } else {
             $request->session()->flash('error', __('This account isn\'t suspended!'));
         }
 
         return redirect()->back();
     }
-
 }

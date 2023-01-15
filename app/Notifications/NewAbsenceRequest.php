@@ -44,13 +44,13 @@ class NewAbsenceRequest extends Notification implements ShouldQueue
     public function toMail($notifiable)
     {
         return (new MailMessage)
-                ->greeting('Hi ' . $notifiable->name . ',')
+                ->greeting('Hi '.$notifiable->name.',')
                 ->from(config('notification.sender.address'), config('notification.sender.name'))
                 ->subject(config('app.name').' - new absence request pending review')
                 ->line("A new absence request has just been submitted, scheduled to end {$this->absence->predicted_end}. Please review this request and take the appropriate action(s). The requester will be notified of your decision by email.")
                 ->line("You are receiving this email because you're a site admin.")
                 ->action('Review request', url(route('absences.show', ['absence' => $this->absence->id])))
-                ->salutation('The team at ' . config('app.name'));
+                ->salutation('The team at '.config('app.name'));
     }
 
     /**

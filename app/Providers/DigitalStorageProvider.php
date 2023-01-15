@@ -2,8 +2,8 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\ServiceProvider;
 use App;
+use Illuminate\Support\ServiceProvider;
 
 class DigitalStorageProvider extends ServiceProvider
 {
@@ -24,7 +24,7 @@ class DigitalStorageProvider extends ServiceProvider
      */
     public function boot()
     {
-        App::bind('digitalStorageHelperFacadeRoot', function (){
+        App::bind('digitalStorageHelperFacadeRoot', function () {
             return new App\Helpers\DigitalStorageHelper();
         });
     }

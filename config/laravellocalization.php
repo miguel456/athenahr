@@ -25,9 +25,9 @@ return [
     // These are sorted by the native name, which is the order you might show them in a language selector.
     // Regional languages are sorted by their base language, so "British English" sorts as "English, British"
     'supportedLocales' => [
-        'pt'          => ['name' => 'Portuguese',             'script' => 'Latn', 'native' => 'Português', 'regional' => 'pt_PT'],
-        'en'          => ['name' => 'English',                'script' => 'Latn', 'native' => 'English', 'regional' => 'en_GB'],
-        'pt-br'       => ['name' => 'Brazillian Portuguese',  'script' => 'Latn', 'native' => 'Português do Brasil', 'regional' =>'pt_BR']
+        'pt' => ['name' => 'Portuguese',             'script' => 'Latn', 'native' => 'Português', 'regional' => 'pt_PT'],
+        'en' => ['name' => 'English',                'script' => 'Latn', 'native' => 'English', 'regional' => 'en_GB'],
+        'pt-br' => ['name' => 'Brazillian Portuguese',  'script' => 'Latn', 'native' => 'Português do Brasil', 'regional' => 'pt_BR'],
     ],
 
     // Requires middleware `LaravelSessionRedirect.php`.

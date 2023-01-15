@@ -20,7 +20,6 @@
  */
 
 use App\Http\Controllers\ApplicationController;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -34,21 +33,15 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::middleware(['api'])->group(function (){
-
-
+Route::middleware(['api'])->group(function () {
     Route::group(['prefix' => 'applications'], function () {
-
         Route::get('/', [ApplicationController::class, 'showAllApps']);
         Route::get('view/{application}', [ApplicationController::class, 'showUserApp']);
         Route::post('apply/{vacancySlug}', [ApplicationController::class, 'saveApplicationAnswers']);
         Route::patch('update/{application}/{newStatus}', [ApplicationController::class, 'updateApplicationStatus']);
         Route::delete('delete/{application}', [ApplicationController::class, 'delete']);
-
     });
 
     Route::group(['prefix' => 'vacancies'], function () {
-
     });
-
 });

@@ -50,10 +50,9 @@ class OnUserRegistration
         Log::info('User '.$event->user->name.' has just registered for an account.');
 
         User::whereHas('roles', function ($q) {
-           $q->where('name', 'admin');
+            $q->where('name', 'admin');
         })->get()->each(function ($user, $key) use ($event) {
             $user->notify(new NewUser($event->user));
         });
-
     }
 }

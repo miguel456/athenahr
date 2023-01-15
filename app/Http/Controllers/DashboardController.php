@@ -39,12 +39,12 @@ class DashboardController extends Controller
 
         $totalDeniedSingle = Application::where([
             ['applicationStatus', '=', 'DENIED'],
-            ['applicantUserID', '=', Auth::user()->id]
+            ['applicantUserID', '=', Auth::user()->id],
         ])->get();
 
         $totalNewSingle = Application::where([
             ['applicationStatus', '=', 'STAGE_SUBMITTED'],
-            ['applicantUserID', '=', Auth::user()->id]
+            ['applicantUserID', '=', Auth::user()->id],
         ])->get();
 
         return view('dashboard.dashboard')
@@ -55,7 +55,7 @@ class DashboardController extends Controller
                 'totalPeerReview' => $totalPeerReview,
                 'totalNewApplications' => $totalNewApplications,
                 'totalNewSingle' => $totalNewSingle->count(),
-                'totalDeniedSingle' => $totalDeniedSingle->count()
+                'totalDeniedSingle' => $totalDeniedSingle->count(),
             ]);
     }
 }

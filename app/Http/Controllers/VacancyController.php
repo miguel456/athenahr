@@ -21,7 +21,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Facades\JSON;
 use App\Form;
 use App\Http\Requests\VacancyEditRequest;
 use App\Http\Requests\VacancyRequest;
@@ -50,8 +49,6 @@ class VacancyController extends Controller
         $messageIsError = false;
         $this->authorize('create', Vacancy::class);
 
-
-
         $form = Form::find($request->vacancyFormID);
 
         if (! is_null($form)) {
@@ -71,12 +68,11 @@ class VacancyController extends Controller
                 'vacancyFormID' => $request->vacancyFormID,
                 'vacancyCount' => $request->vacancyCount,
                 'requiresDiscord' => $request->requireDiscordAccount == 'on',
-                'requiredAge' => $request->requiredAge
+                'requiredAge' => $request->requiredAge,
 
             ]);
 
             $message = __('Vacancy successfully opened. It will now show in the home page.');
-
         } else {
             $message = __('You cannot create a vacancy without a valid form.');
             $messageIsError = true;
@@ -108,12 +104,9 @@ class VacancyController extends Controller
                     break;
 
                 default:
-                    $message = __("Please do not tamper with the URLs. To report a bug, please contact an administrator.");
+                    $message = __('Please do not tamper with the URLs. To report a bug, please contact an administrator.');
                     $type = 'error';
-
             }
-
-
         } else {
             $message = __("The position you're trying to update doesn't exist!");
             $type = 'error';
@@ -126,7 +119,6 @@ class VacancyController extends Controller
         return redirect()
             ->back()
             ->with($type, $message);
-
     }
 
     public function edit(Request $request, Vacancy $vacancy)
@@ -141,7 +133,7 @@ class VacancyController extends Controller
     {
         $this->authorize('update', $vacancy);
 
-        $vacancy->vacancyFullDescription =  $request->vacancyFullDescription;
+        $vacancy->vacancyFullDescription = $request->vacancyFullDescription;
         $vacancy->vacancyDescription = $request->vacancyDescription;
         $vacancy->vacancyCount = $request->vacancyCount;
         $vacancy->requiresDiscord = $request->requireDiscordAccount == 'on';
@@ -159,7 +151,6 @@ class VacancyController extends Controller
         $this->authorize('delete', $vacancy);
 
         if ($vacancy->teams->isEmpty()) {
-
             $vacancy->delete();
 
             return redirect()

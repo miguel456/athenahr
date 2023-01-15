@@ -13,8 +13,7 @@ class OneoffApplicants extends Migration
      */
     public function up()
     {
-        Schema::create('oneoff_applicants', function(Blueprint $table){
-
+        Schema::create('oneoff_applicants', function (Blueprint $table) {
             $table->id();
             $table->string('name');
             $table->string('email');
@@ -24,10 +23,9 @@ class OneoffApplicants extends Migration
             $table->foreign('application_id')
                 ->references('id')
                 ->on('applications')
-                
+
                 ->onDelete('cascade')
                 ->onUpdate('cascade');
-
         });
     }
 

@@ -35,7 +35,7 @@ class ApplicationApprovedEvent
     /**
      * Create a new event instance.
      *
-     * @param Application $application
+     * @param  Application  $application
      */
     public function __construct(Application $application)
     {

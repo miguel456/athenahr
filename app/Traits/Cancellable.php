@@ -37,7 +37,7 @@ trait Cancellable
         }
 
         Log::debug('Cancellable: current channels list', [
-            'channels' => $channels
+            'channels' => $channels,
         ]);
 
         return $channels;

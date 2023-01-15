@@ -14,4 +14,3 @@ class OneoffApplicant extends Model
         return $this->belongsTo('App\Application', 'id', 'application_id');
     }
 }
-

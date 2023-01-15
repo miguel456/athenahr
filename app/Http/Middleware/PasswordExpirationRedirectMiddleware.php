@@ -17,8 +17,7 @@ class PasswordExpirationRedirectMiddleware
      */
     public function handle(Request $request, Closure $next)
     {
-        if (Auth::check() && session('passwordExpired'))
-        {
+        if (Auth::check() && session('passwordExpired')) {
             // WARNING!! Routes under the profile group must not have this middleware, because it'll result in an infinite redirect loop.
             return redirect(route('showAccountSettings'));
         }

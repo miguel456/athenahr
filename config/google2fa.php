@@ -78,9 +78,9 @@ return [
      * One Time Password error message.
      */
     'error_messages' => [
-        'wrong_otp'       => 'Your one time code was incorrect.',
+        'wrong_otp' => 'Your one time code was incorrect.',
         'cannot_be_empty' => 'The one time code cannot be empty.',
-        'unknown'         => 'An unknown error has occurred. Please try again.',
+        'unknown' => 'An unknown error has occurred. Please try again.',
     ],
 
     /*

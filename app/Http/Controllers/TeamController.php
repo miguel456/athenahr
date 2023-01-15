@@ -27,7 +27,6 @@ use App\Exceptions\UserAlreadyInvitedException;
 use App\Http\Requests\EditTeamRequest;
 use App\Http\Requests\NewTeamRequest;
 use App\Http\Requests\SendInviteRequest;
-use App\Mail\InviteToTeam;
 use App\Services\TeamService;
 use App\Team;
 use App\User;
@@ -35,22 +34,19 @@ use App\Vacancy;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Mail;
 use Mpociot\Teamwork\Exceptions\UserNotInTeamException;
-use Mpociot\Teamwork\Facades\Teamwork;
-use Mpociot\Teamwork\TeamInvite;
 
 class TeamController extends Controller
 {
     private $teamService;
 
-    public function __construct(TeamService $teamService) {
+    public function __construct(TeamService $teamService)
+    {
         $this->teamService = $teamService;
     }
 
     /**
      * Display a listing of the resource.
-     *
      */
     public function index()
     {
@@ -65,8 +61,9 @@ class TeamController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param NewTeamRequest $request
+     * @param  NewTeamRequest  $request
      * @return RedirectResponse
+     *
      * @throws \Illuminate\Auth\Access\AuthorizationException
      */
     public function store(NewTeamRequest $request)
@@ -82,34 +79,36 @@ class TeamController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param Team $team
+     * @param  Team  $team
      * @return \Illuminate\Contracts\Foundation\Application|\Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View|\Illuminate\Http\Response
+     *
      * @throws \Illuminate\Auth\Access\AuthorizationException
      */
     public function edit(Team $team)
     {
         $this->authorize('update', $team);
+
         return view('dashboard.teams.edit-team')
             ->with([
-               'team' => $team,
-               'users' => User::all(),
-               'vacancies' =>  Vacancy::with('teams')->get()->all()
+                'team' => $team,
+                'users' => User::all(),
+                'vacancies' => Vacancy::with('teams')->get()->all(),
             ]);
     }
 
     /**
      * Update the specified resource in storage.
      *
-     * @param EditTeamRequest $request
-     * @param Team $team
+     * @param  EditTeamRequest  $request
+     * @param  Team  $team
      * @return RedirectResponse
+     *
      * @throws \Illuminate\Auth\Access\AuthorizationException
      */
     public function update(EditTeamRequest $request, Team $team): RedirectResponse
     {
         $this->authorize('update', $team);
         $team = $this->teamService->updateTeam($team, $request->teamDescription, $request->joinType);
-
 
         if ($team) {
             return redirect()
@@ -138,14 +137,12 @@ class TeamController extends Controller
         $this->authorize('invite', $team);
 
         try {
-
             $this->teamService->inviteUser($team, $request->user);
 
             return redirect()
                 ->back()
                 ->with('success', __('User invited successfully!'));
-
-        } catch (UserAlreadyInvitedException | PublicTeamInviteException $ex) {
+        } catch (UserAlreadyInvitedException|PublicTeamInviteException $ex) {
             return redirect()
                 ->back()
                 ->with('error', $ex->getMessage());
@@ -155,19 +152,15 @@ class TeamController extends Controller
     public function processInviteAction(Request $request, $action, $token): RedirectResponse
     {
         try {
-
             $this->teamService->processInvite(Auth::user(), $action, $token);
 
             return redirect()
                 ->to(route('teams.index'))
                 ->with('success', __('Invite processed successfully!'));
-
         } catch (InvalidInviteException $e) {
-
             return redirect()
                 ->back()
                 ->with('error', $e->getMessage());
-
         }
     }
 

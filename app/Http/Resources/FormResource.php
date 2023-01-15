@@ -20,7 +20,7 @@ class FormResource extends JsonResource
             'formStructure' => json_decode($this->formStructure),
             'formStatus' => $this->formStatus,
             'created_at' => $this->created_at,
-            'updated_at' => $this->updated_at
+            'updated_at' => $this->updated_at,
         ];
     }
 }

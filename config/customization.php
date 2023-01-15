@@ -2,6 +2,6 @@
 
 return [
 
-    'authbanner' => env('APP_AUTH_BANNER')
+    'authbanner' => env('APP_AUTH_BANNER'),
 
 ];

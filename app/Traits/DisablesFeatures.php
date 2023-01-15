@@ -6,7 +6,6 @@ use Illuminate\Http\RedirectResponse;
 
 trait DisablesFeatures
 {
-
     /**
      * Checks if demo mode is active. If so, it stops any more logic from running.
      *
@@ -19,7 +18,7 @@ trait DisablesFeatures
                 ->back()
                 ->with('error', __('This feature is disabled'));
         }
+
         return null;
     }
-
 }

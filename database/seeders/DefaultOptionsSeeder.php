@@ -19,7 +19,6 @@
  *     along with Raspberry Staff Manager.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-
 namespace Database\Seeders;
 
 use App\Facades\Options;
@@ -41,7 +40,6 @@ class DefaultOptionsSeeder extends Seeder
         Options::setOption('notify_applicant_approved', true, 'Notify when an applicant is approved', 'notifications'); // done
         Options::setOption('notify_vacancystatus_change', false, 'Notify when a vacancy\'s status changes', 'notifications'); // done
 
-
         // added in 0.6.2
         Options::setOption('pw_security_policy', 'low', 'Describes the current password security policy.', 'app_security');
         Options::setOption('graceperiod', 7, '2FA Grace Period', 'app_security');
@@ -51,10 +49,8 @@ class DefaultOptionsSeeder extends Seeder
         Options::setOption('requireGameLicense', true, 'Defines whether people need to validate their game license', 'app_security');
 
         Options::setOption('currentGame', 'MINECRAFT', 'Defines what game we\'re working with', 'app_integration');
-        
 
         Options::setOption('enable_slack_notifications', true, 'Enable slack notifications', 'notifications');
         Options::setOption('enable_email_notifications', true, 'Enable e-mail notifications', 'notifications');
-
     }
 }

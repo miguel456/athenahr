@@ -53,7 +53,7 @@ class BanUserRequest extends FormRequest
     public function messages()
     {
         return [
-          'duration.required_if' => __('You must provide a duration if the suspension is temporary.')
+            'duration.required_if' => __('You must provide a duration if the suspension is temporary.'),
         ];
     }
 }

@@ -1,8 +1,6 @@
 <?php
 
-
 namespace App\Services;
-
 
 use App\Application;
 use App\Comment;
@@ -10,8 +8,8 @@ use Illuminate\Support\Facades\Auth;
 
 class CommentService
 {
-
-    public function addComment(Application $application, $comment): Comment {
+    public function addComment(Application $application, $comment): Comment
+    {
         return Comment::create([
             'authorID' => Auth::user()->id,
             'applicationID' => $application->id,
@@ -23,5 +21,4 @@ class CommentService
     {
         return $comment->delete();
     }
-
 }

@@ -21,24 +21,17 @@
 
 namespace App\Providers;
 
-use App\Facades\Options;
 use App\Application;
-use App\Observers\ApplicationObserver;
 use App\Observers\UserObserver;
-use App\Observers\VacancyObserver;
 use App\User;
-use App\Vacancy;
 use Illuminate\Pagination\Paginator;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Sentry;
 
-
 class AppServiceProvider extends ServiceProvider
 {
-
     /**
      * Register any application services.
      *
@@ -66,17 +59,16 @@ class AppServiceProvider extends ServiceProvider
         $https = ($this->app->environment() != 'local');
         $collect = true;
 
-        if(config('app.force_secure') && $this->app->environment() != 'production')
+        if (config('app.force_secure') && $this->app->environment() != 'production') {
             $https = true;
+        }
 
-        if (config('app.hide_ips') || config('demo.is_enabled'))
-        {
+        if (config('app.hide_ips') || config('demo.is_enabled')) {
             $collect = false;
         }
 
         // Initialize user observer
         User::observe(UserObserver::class);
-
 
         $this->app['request']->server->set('HTTPS', $https);
 

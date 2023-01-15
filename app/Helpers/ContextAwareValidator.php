@@ -28,6 +28,7 @@ class ContextAwareValidator
 {
     /**
      * The excludedNames array will make the validator ignore any of these names when including names into the rules.
+     *
      * @var array
      */
     private $excludedNames = [
@@ -39,7 +40,7 @@ class ContextAwareValidator
     /**
      * Utility wrapper for json_encode.
      *
-     * @param array $value The array to be converted.
+     * @param  array  $value The array to be converted.
      * @return string The JSON representation of $value
      */
     private function encode(array $value): string
@@ -60,9 +61,9 @@ class ContextAwareValidator
      *
      *  P.S This method automatically ignores the CSRF token for validation.
      *
-     *  @param array $fields The request form fields
-     *  @param bool $generateStructure Whether to incldue a JSON-ready form structure for rendering
-     *  @param bool $includeFormName Whether to include formName in the list of validation rules
+     *  @param  array  $fields The request form fields
+     *  @param  bool  $generateStructure Whether to incldue a JSON-ready form structure for rendering
+     *  @param  bool  $includeFormName Whether to include formName in the list of validation rules
      *  @return Validator|Collection A validator instance you can use to check for validity, or a Collection with a validator and structure (validator, structure)
      */
     public function getValidator(array $fields, bool $generateStructure = false, bool $includeFormName = false)
@@ -103,9 +104,9 @@ class ContextAwareValidator
      *
      * Also generates the storable response structure if you tell it to.
      *
-     * @param array $fields The received fields
-     * @param array $formStructure The form structure - You must supply this if you want the response structure
-     * @param bool  $generateResponseStructure Whether to generate the response structure
+     * @param  array  $fields The received fields
+     * @param  array  $formStructure The form structure - You must supply this if you want the response structure
+     * @param  bool  $generateResponseStructure Whether to generate the response structure
      * @return Validator|Collection A collection or a validator, depending on the args. Will return validatior if only fields are supplied.
      */
     public function getResponseValidator(array $fields, array $formStructure = [], bool $generateResponseStructure = true)

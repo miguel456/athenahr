@@ -22,13 +22,11 @@
 namespace App\Providers;
 
 use App\Absence;
-use App\ApiKey;
 use App\Application;
 use App\Appointment;
 use App\Ban;
 use App\Form;
 use App\Policies\AbsencePolicy;
-use App\Policies\ApiKeyPolicy;
 use App\Policies\ApplicationPolicy;
 use App\Policies\AppointmentPolicy;
 use App\Policies\BanPolicy;
@@ -69,7 +67,7 @@ class AuthServiceProvider extends ServiceProvider
         Appointment::class => AppointmentPolicy::class,
         Team::class => TeamPolicy::class,
         TeamFile::class => TeamFilePolicy::class,
-        Absence::class => AbsencePolicy::class
+        Absence::class => AbsencePolicy::class,
     ];
 
     /**
@@ -82,25 +80,23 @@ class AuthServiceProvider extends ServiceProvider
         $this->registerPolicies();
 
         VerifyEmail::toMailUsing(function ($notifiable, $url) {
-
             return (new MailMessage)
-                ->greeting("Hi {$notifiable->name}! Welcome to " . config('app.name') . ".")
+                ->greeting("Hi {$notifiable->name}! Welcome to ".config('app.name').'.')
                 ->line('To finish setting up your account, you must verify your email. This is to ensure only real users access our website.')
                 ->line('If you didn\'t sign up for an account, you can safely ignore this email.')
                 ->action('Verify account', $url)
-                ->salutation('The team at ' . config('app.name'));
-
+                ->salutation('The team at '.config('app.name'));
         });
 
-        Gate::define('viewLogViewer', function (?User $user){
+        Gate::define('viewLogViewer', function (?User $user) {
             return $user->hasPermissionTo('admin.developertools.use');
         });
 
-        Gate::define('downloadLogFile', function (User $user){
-           return $user->hasPermissionTo('admin.developertools.use');
+        Gate::define('downloadLogFile', function (User $user) {
+            return $user->hasPermissionTo('admin.developertools.use');
         });
 
-        Gate::define('deleteLogFile', function (User $user){
+        Gate::define('deleteLogFile', function (User $user) {
             return $user->hasPermissionTo('admin.developertools.use');
         });
     }

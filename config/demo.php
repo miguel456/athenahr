@@ -2,6 +2,6 @@
 
 return [
 
-    'is_enabled' => env('DEMO_MODE', false)
+    'is_enabled' => env('DEMO_MODE', false),
 
 ];

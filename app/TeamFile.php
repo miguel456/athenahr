@@ -11,7 +11,6 @@ class TeamFile extends Model
 {
     use HasFactory, UsedByTeams;
 
-
     protected $fillable = [
         'uploaded_by',
         'team_id',
@@ -20,7 +19,7 @@ class TeamFile extends Model
         'extension',
         'size',
         'caption',
-        'description'
+        'description',
     ];
 
     public function uploader()
@@ -32,7 +31,6 @@ class TeamFile extends Model
     {
         return $this->belongsTo('App\Team');
     }
-
 
     public function getSizeAttribute($value)
     {

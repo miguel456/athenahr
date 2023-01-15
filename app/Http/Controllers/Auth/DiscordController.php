@@ -21,46 +21,39 @@
 
 namespace App\Http\Controllers\Auth;
 
-use App\Facades\Discord;
-use App\Facades\Options;
 use App\Http\Controllers\Controller;
 use App\User;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Str;
 use Laravel\Socialite\Facades\Socialite;
 use Laravel\Socialite\Two\InvalidStateException;
 
 class DiscordController extends Controller
 {
-
-
-    public function discordRedirect() {
+    public function discordRedirect()
+    {
         return Socialite::driver('discord')
             ->scopes(['email', 'guilds.join', 'guilds.members.read', 'guilds'])
             ->redirect();
     }
 
-    public function discordCallback() {
-
+    public function discordCallback()
+    {
         try {
-
             $discordUser = Socialite::driver('discord')->user();
-
         } catch (InvalidStateException $stateException) {
             Log::warning('Invalid state for social authentication: ', [
                 'message' => $stateException->getMessage(),
                 'ua' => request()->userAgent(),
-                'ip' => request()->ip()
+                'ip' => request()->ip(),
             ]);
+
             return redirect(route('discordRedirect'));
         }
 
         $appUser = User::where('email', $discordUser->getEmail())->first();
 
         if ($appUser) {
-
             $appUser->discord_token = $discordUser->token;
             $appUser->discord_refresh_token = $discordUser->refreshToken;
             $appUser->discord_user_id = $discordUser->getId();
@@ -68,9 +61,7 @@ class DiscordController extends Controller
             $appUser->save();
 
             Auth::login($appUser, true);
-
         } else {
-
             $oAuthUser = User::create([
                 'uuid' => null,
                 'name' => $discordUser->getName(),
@@ -82,7 +73,7 @@ class DiscordController extends Controller
                 'discord_user_id' => $discordUser->getId(),
                 'discord_pfp' => $discordUser->getAvatar(),
                 'discord_token' => $discordUser->token,
-                'discord_refresh_token' => $discordUser->refreshToken
+                'discord_refresh_token' => $discordUser->refreshToken,
             ]);
 
             $oAuthUser->assignRole('user');
@@ -97,5 +88,4 @@ class DiscordController extends Controller
         return redirect()
             ->route('dashboard');
     }
-
 }

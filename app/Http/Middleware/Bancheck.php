@@ -31,11 +31,10 @@ class Bancheck
 {
     private AccountSuspensionService $suspensionService;
 
-
-    public function __construct(AccountSuspensionService $suspensionService) {
+    public function __construct(AccountSuspensionService $suspensionService)
+    {
         $this->suspensionService = $suspensionService;
     }
-
 
     /**
      * Handle an incoming request.

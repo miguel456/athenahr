@@ -33,17 +33,20 @@ use Illuminate\Support\Facades\Log;
 
 class DevToolsController extends Controller
 {
-    public function __construct() {
+    public function __construct()
+    {
         //
     }
 
-    private function singleAuthorise() {
+    private function singleAuthorise()
+    {
         if (! Auth::user()->can('admin.developertools.use')) {
             abort(403, __('You\'re not authorized to access this page.'));
         }
     }
 
-    public function index() {
+    public function index()
+    {
         $this->singleAuthorise();
 
         return view('dashboard.administration.devtools')
@@ -54,7 +57,8 @@ class DevToolsController extends Controller
     /**
      * Force an application to be approved.
      */
-    public function forceApprovalEvent(Request $request) {
+    public function forceApprovalEvent(Request $request)
+    {
         $this->singleAuthorise();
         $application = Application::find($request->application);
 
@@ -80,20 +84,19 @@ class DevToolsController extends Controller
             ->with('success', __('Event dispatched; Candidate rejection sequence initiated.'));
     }
 
-    public function evaluateVotes() {
-
+    public function evaluateVotes()
+    {
         $this->singleAuthorise();
 
-        $code = Artisan::call("votes:evaluate");
+        $code = Artisan::call('votes:evaluate');
 
         return redirect()
             ->back()
             ->with('success', __('Ran vote evaluation logic, with exit code :exitCode ', ['exitCode' => $code]));
-
     }
 
-    public function purgeSuspensions(AccountSuspensionService $service) {
-
+    public function purgeSuspensions(AccountSuspensionService $service)
+    {
         $this->singleAuthorise();
 
         if ($service->purgeExpired()) {
@@ -105,7 +108,6 @@ class DevToolsController extends Controller
         return redirect()
             ->back()
             ->with('error', __('There were no expired suspensions (or no suspensions at all) to purge.'));
-
     }
 
     public function endAbsencesNow(AbsenceService $service)

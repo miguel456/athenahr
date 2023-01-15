@@ -36,7 +36,6 @@ class ForceLogoutMiddleware
      */
     public function handle($request, Closure $next)
     {
-
         if ((new AccountSuspensionService())->isSuspended(Auth::user())) {
             Auth::logout();
             $request->session()->flash('error', __('Your account is suspended. If you think this was a mistake, please contact an admin.'));

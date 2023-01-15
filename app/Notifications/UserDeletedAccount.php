@@ -46,13 +46,13 @@ class UserDeletedAccount extends Notification implements ShouldQueue
     public function toMail($notifiable)
     {
         return (new MailMessage)
-            ->greeting('Hi ' . $notifiable->name . ',')
+            ->greeting('Hi '.$notifiable->name.',')
             ->from(config('notification.sender.address'), config('notification.sender.name'))
             ->subject(config('app.name').' - someone deleted their account')
             ->line("The user {$this->deletedEmail} has just deleted their account. You may wish to review the situation.")
             ->line('You are receiving this email because you\'re a site admin.')
             ->action('View current users', url(route('registeredPlayerList')))
-            ->salutation('The team at ' . config('app.name'));
+            ->salutation('The team at '.config('app.name'));
     }
 
     /**

@@ -5,7 +5,6 @@ namespace App\Http\Requests;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
 
-
 class StoreAbsenceRequest extends FormRequest
 {
     /**
@@ -30,7 +29,7 @@ class StoreAbsenceRequest extends FormRequest
             'start_date' => 'required|date',
             'predicted_end' => 'required|date|after:start_date',
             'available_assist' => 'required|string',
-            'invalidAbsenceAgreement' => 'required|accepted'
+            'invalidAbsenceAgreement' => 'required|accepted',
         ];
     }
 }

@@ -20,7 +20,6 @@
 
 namespace Database\Seeders;
 
-use App\Profile;
 use App\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -34,7 +33,6 @@ class UserSeeder extends Seeder
      */
     public function run()
     {
-
         $ghostAccount = User::create([
             'uuid' => 'b741345057274a519144881927be0290', // Ghost
             'name' => 'Ghost (deleted account)',
@@ -43,7 +41,7 @@ class UserSeeder extends Seeder
             'username' => 'ghost',
             'registrationIp' => '0.0.0.0',
             'currentIp' => '0.0.0.0',
-            'password' => 'locked'
+            'password' => 'locked',
         ])->assignRole('user'); // There can't be role-less users
 
         $admin = User::create(([
@@ -54,7 +52,7 @@ class UserSeeder extends Seeder
             'username' => 'admin',
             'registrationIp' => '0.0.0.0',
             'currentIp' => '0.0.0.0',
-            'password' => Hash::make('admin')
+            'password' => Hash::make('admin'),
         ]))->assignRole('user', 'reviewer', 'hiringManager', 'admin');
 
         $users = User::factory()
@@ -64,6 +62,5 @@ class UserSeeder extends Seeder
         foreach ($users as $user) {
             $user->assignRole('user');
         }
-
     }
 }

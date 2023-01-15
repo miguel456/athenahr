@@ -14,7 +14,6 @@ return new class extends Migration
     public function up()
     {
         Schema::table('users', function (Blueprint $table) {
-
             $table->string('password')->nullable()->change(); // social login requires no pw (still required upon normal reg)
             $table->string('registrationIp')->nullable()->change();
 

@@ -26,13 +26,13 @@ use App\Comment;
 use App\Http\Requests\NewCommentRequest;
 use App\Services\CommentService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 
 class CommentController extends Controller
 {
     private $commentService;
 
-    public function __construct(CommentService $commentService) {
+    public function __construct(CommentService $commentService)
+    {
         $this->commentService = $commentService;
     }
 

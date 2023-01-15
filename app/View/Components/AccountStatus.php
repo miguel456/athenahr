@@ -2,17 +2,26 @@
 
 namespace App\View\Components;
 
-use App\User;
 use Illuminate\View\Component;
 
 class AccountStatus extends Component
 {
     public bool
-        $isVerified,
-        $isSuspended,
-        $isLocked,
-        $has2FA,
-        $hasDiscord,
+        $isVerified;
+
+    public bool
+        $isSuspended;
+
+    public bool
+        $isLocked;
+
+    public bool
+        $has2FA;
+
+    public bool
+        $hasDiscord;
+
+    public bool
         $hasPassword;
 
     /**

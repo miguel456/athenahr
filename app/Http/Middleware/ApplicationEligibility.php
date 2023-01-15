@@ -23,7 +23,6 @@ namespace App\Http\Middleware;
 
 use App\Application;
 use App\User;
-use Carbon\Carbon;
 use Closure;
 use Exception;
 use Illuminate\Http\Request;
@@ -38,9 +37,11 @@ class ApplicationEligibility
      *
      * @deprecated Deprecated in 0.9.0
      * @see User::isEligible()
-     * @param Request $request
-     * @param Closure $next
+     *
+     * @param  Request  $request
+     * @param  Closure  $next
      * @return mixed
+     *
      * @throws Exception
      */
     public function handle($request, Closure $next)
@@ -49,7 +50,6 @@ class ApplicationEligibility
         $daysRemaining = __('N/A');
 
         if (Auth::check()) {
-
             $lastApplication = Application::where('applicantUserID', Auth::user()->id)->latest()->first();
 
             if (is_null($lastApplication)) {
@@ -61,7 +61,6 @@ class ApplicationEligibility
 
             $daysRemaining = $lastApplication->created_at->addMonth()->diffInDays(now());
             if ($lastApplication->created_at->diffInMonths(now()) > 1 && in_array($lastApplication->applicationStatus, ['DENIED', 'APPROVED'])) {
-
                 $eligible = true;
             }
 
@@ -69,7 +68,7 @@ class ApplicationEligibility
                 'eligible' => $eligible,
                 'daysRemaining' => $daysRemaining,
                 'ipAddress' => Auth::user()->originalIP,
-                'checkUserID' => Auth::user()->id
+                'checkUserID' => Auth::user()->id,
             ]);
 
             View::share('isEligibleForApplication', $eligible);

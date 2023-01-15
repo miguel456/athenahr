@@ -22,7 +22,7 @@ class UserResource extends JsonResource
             'username' => $this->username,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
-            'current_team_id' => $this->current_team_id
+            'current_team_id' => $this->current_team_id,
         ];
     }
 }

@@ -29,7 +29,7 @@ class ProfileSave extends FormRequest
     /**
      * Determine if the user is authorized to make this request.
      *
-     * @param Profile $profile
+     * @param  Profile  $profile
      * @return bool
      */
     public function authorize(Profile $profile)

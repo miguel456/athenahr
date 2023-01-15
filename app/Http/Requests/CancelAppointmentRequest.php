@@ -24,7 +24,7 @@ class CancelAppointmentRequest extends FormRequest
     public function rules()
     {
         return [
-            'reason' => 'string|required'
+            'reason' => 'string|required',
         ];
     }
 }

@@ -31,11 +31,16 @@ class UserAccountDeleteConfirmation extends Mailable
     use Queueable, SerializesModels;
 
     public string
-        $approveLink,
-        $cancelLink,
-        $name,
-        $userID;
+        $approveLink;
 
+    public string
+        $cancelLink;
+
+    public string
+        $name;
+
+    public string
+        $userID;
 
     /**
      * Create a new message instance.
@@ -58,7 +63,7 @@ class UserAccountDeleteConfirmation extends Mailable
      */
     public function build()
     {
-        return $this->subject(config('app.name') . ' - please confirm account removal (action required)')
+        return $this->subject(config('app.name').' - please confirm account removal (action required)')
             ->view('mail.deleted-account');
     }
 }

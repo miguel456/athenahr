@@ -44,13 +44,13 @@ class AbsenceRequestDeclined extends Notification implements ShouldQueue
     public function toMail($notifiable)
     {
         return (new MailMessage)
-                ->greeting('Hi ' . $notifiable->name . ',')
+                ->greeting('Hi '.$notifiable->name.',')
                 ->from(config('notification.sender.address'), config('notification.sender.name'))
                 ->subject(config('app.name').' - absence request declined')
                 ->line("Your recent Leave of Absence request from {$this->absence->created_at} has just been declined by an admin.")
                 ->line('Please note that any inactivity will be counted in our activity metrics. You may make a new request, but we recommend you ask your team lead regarding your declined request.')
                 ->action('Send new request', url(route('absences.create')))
-                ->salutation('The team at ' . config('app.name'));
+                ->salutation('The team at '.config('app.name'));
     }
 
     /**

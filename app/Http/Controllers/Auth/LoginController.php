@@ -21,17 +21,13 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Facades\IP;
 use App\Http\Controllers\Controller;
 use App\Services\AccountSuspensionService;
 use App\User;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Log;
-use App\Facades\IP;
-use Illuminate\Support\Str;
-use Laravel\Socialite\Facades\Socialite;
 
 class LoginController extends Controller
 {
@@ -79,12 +75,11 @@ class LoginController extends Controller
             $isLocked = $service->isLocked($user);
 
             if ($isBanned || $isLocked) {
-
                 Log::alert('Restricted user attempting to login.', [
                     'ip' => $request->ip(),
                     'email' => $user->email,
                     'isBanned' => $isBanned,
-                    'isLocked' => $isLocked
+                    'isLocked' => $isLocked,
                 ]);
 
                 return false;
@@ -99,17 +94,14 @@ class LoginController extends Controller
     public function authenticated(Request $request, User $user)
     {
         if (IP::shouldCollect()) {
-            if ($user->originalIP !== $request->ip())
-            {
+            if ($user->originalIP !== $request->ip()) {
                 Log::alert('User IP address changed from last login. Updating.', [
                     'prev' => $user->originalIP,
-                    'new' => $request->ip()
+                    'new' => $request->ip(),
                 ]);
                 $user->currentIp = $request->ip();
                 $user->save();
             }
         }
     }
-
-
 }

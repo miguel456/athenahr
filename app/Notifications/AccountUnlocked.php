@@ -41,14 +41,14 @@ class AccountUnlocked extends Notification implements ShouldQueue
     public function toMail($notifiable)
     {
         return (new MailMessage)
-            ->greeting('Hi ' . $notifiable->name . ',')
+            ->greeting('Hi '.$notifiable->name.',')
             ->from(config('notification.sender.address'), config('notification.sender.name'))
             ->subject(config('app.name').' - account unlocked')
-            ->line('We wanted to let you know that your account at ' . config('app.name') . ' is now unlocked. This means the circumstances surrounding your account\'s standing are now resolved.')
+            ->line('We wanted to let you know that your account at '.config('app.name').' is now unlocked. This means the circumstances surrounding your account\'s standing are now resolved.')
             ->line('You can sign in and use the app normally again.')
             ->line('If there\'s anything we can help you with, don\'t hesitate to reach out.')
             ->action('Sign in', url(route('login')))
-            ->salutation('The team at ' . config('app.name'));
+            ->salutation('The team at '.config('app.name'));
     }
 
     /**

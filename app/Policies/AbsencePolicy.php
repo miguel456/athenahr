@@ -3,7 +3,6 @@
 namespace App\Policies;
 
 use App\Absence;
-use App\Response;
 use App\User;
 use Illuminate\Auth\Access\HandlesAuthorization;
 
@@ -19,14 +18,12 @@ class AbsencePolicy
      */
     public function viewAny(User $user)
     {
-        if ($user->hasPermissionTo('admin.viewAllAbsences'))
-        {
+        if ($user->hasPermissionTo('admin.viewAllAbsences')) {
             return true;
         }
 
         return false;
     }
-
 
     public function viewOwn(User $user): bool
     {
@@ -46,8 +43,7 @@ class AbsencePolicy
      */
     public function view(User $user, Absence $absence)
     {
-        if ($user->hasPermissionTo('reviewer.viewAbsence') && $user->is($absence->requester) || $user->hasPermissionTo('admin.manageAbsences'))
-        {
+        if ($user->hasPermissionTo('reviewer.viewAbsence') && $user->is($absence->requester) || $user->hasPermissionTo('admin.manageAbsences')) {
             return true;
         }
 
@@ -65,29 +61,25 @@ class AbsencePolicy
         return $user->hasPermissionTo('reviewer.requestAbsence');
     }
 
-
     /**
      * Determine whether the user can approve the absence request
      *
-     * @param User $user
-     * @param Absence $absence
+     * @param  User  $user
+     * @param  Absence  $absence
      * @return bool
      */
     public function approve(User $user, Absence $absence): bool
     {
-        if ($user->can('admin.manageAbsences') && $user->isNot($absence->requester))
-        {
+        if ($user->can('admin.manageAbsences') && $user->isNot($absence->requester)) {
             return true;
         }
 
         return false;
     }
 
-
     public function decline(User $user, Absence $absence): bool
     {
-        if ($user->can('admin.manageAbsences') && $user->isNot($absence->requester))
-        {
+        if ($user->can('admin.manageAbsences') && $user->isNot($absence->requester)) {
             return true;
         }
 
@@ -97,13 +89,13 @@ class AbsencePolicy
     /**
      * Determine whether the user can cancel the absence request
      *
-     * @param User $user
-     * @param Absence $absence
+     * @param  User  $user
+     * @param  Absence  $absence
      * @return bool
      */
-    public function cancel(User $user, Absence $absence): bool {
-
-        if($user->is($absence->requester) && $user->can('reviewer.withdrawAbsence')) {
+    public function cancel(User $user, Absence $absence): bool
+    {
+        if ($user->is($absence->requester) && $user->can('reviewer.withdrawAbsence')) {
             return true;
         }
 
@@ -121,6 +113,4 @@ class AbsencePolicy
     {
         return $user->hasPermissionTo('admin.manageAbsences');
     }
-
-
 }

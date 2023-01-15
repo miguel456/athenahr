@@ -29,7 +29,7 @@ class VacancyApplicationService
     /**
      * Finds all applications associated with $model.
      *
-     * @param Vacancy $model The model you want to search through.
+     * @param  Vacancy  $model The model you want to search through.
      * @return Illuminate\Support\Collection A collection of applications
      */
     public function findApplications(Vacancy $model)

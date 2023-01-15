@@ -40,7 +40,7 @@ class DenyUser
     /**
      * Handle the event.
      *
-     * @param ApplicationDeniedEvent $event
+     * @param  ApplicationDeniedEvent  $event
      * @return void
      */
     public function handle(ApplicationDeniedEvent $event)

@@ -7,13 +7,27 @@ use Illuminate\View\Component;
 class Button extends Component
 {
     public string
-        $type,
-        $icon,
-        $link,
-        $target,
-        $size,
-        $color,
-        $disabled,
+        $type;
+
+    public string
+        $icon;
+
+    public string
+        $link;
+
+    public string
+        $target;
+
+    public string
+        $size;
+
+    public string
+        $color;
+
+    public string
+        $disabled;
+
+    public string
         $id;
 
     public function __construct($id, $color, $type = 'button', $disabled = false, $size = '', $target = '', $link = '', $icon = '')

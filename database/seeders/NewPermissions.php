@@ -34,7 +34,7 @@ class NewPermissions extends Seeder
     public function run()
     {
         $developer = Role::create([
-           'name' => 'developer'
+            'name' => 'developer',
         ]);
 
         $admin = Role::where('name', 'admin')->first();
@@ -45,7 +45,5 @@ class NewPermissions extends Seeder
         $developer->givePermissionTo('admin.developertools.use');
         $admin->givePermissionTo('admin.settings.view');
         $admin->givePermissionTo('admin.settings.edit');
-
-
     }
 }

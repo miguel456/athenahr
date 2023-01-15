@@ -6,7 +6,6 @@ use App\Notifications\AccountDeleted;
 use App\Notifications\UserDeletedAccount;
 use App\User;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
@@ -24,7 +23,6 @@ class ProcessAccountDelete implements ShouldQueue
      * @var User
      */
     protected User $user;
-
 
     /**
      * Create a new job instance.
@@ -44,7 +42,7 @@ class ProcessAccountDelete implements ShouldQueue
     public function handle()
     {
         Log::alert('[Worker] Processing account deletion request', [
-            'email' => $this->user->email
+            'email' => $this->user->email,
         ]);
 
         $email = $this->user->email;
@@ -52,7 +50,7 @@ class ProcessAccountDelete implements ShouldQueue
 
         if ($this->user->delete()) {
             Notification::route('mail', [
-                $email => $name
+                $email => $name,
             ])->notify(new AccountDeleted($name));
 
             // Notify admins

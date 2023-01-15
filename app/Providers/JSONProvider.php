@@ -26,7 +26,7 @@ class JSONProvider extends ServiceProvider
     public function boot()
     {
         App::bind('json', function () {
-           return new JSON();
+            return new JSON();
         });
     }
 }
