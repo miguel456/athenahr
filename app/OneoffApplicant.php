@@ -5,6 +5,9 @@ namespace App;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+/**
+ * @deprecated This model will be removed in a future release
+ */
 class OneoffApplicant extends Model
 {
     use HasFactory;
