@@ -64,9 +64,9 @@ return [
     */
 
     'logo' => env('APP_NAME'),
-    'logo_img' => env('APP_LOGO'),
+    'logo_img' => env('APP_LOGO_SM'),
     'logo_img_class' => 'brand-image img-circle elevation-3',
-    'logo_img_xl' => null,
+    'logo_img_xl' => env('APP_LOGO'),
     'logo_img_xl_class' => 'brand-image-xs',
     'logo_img_alt' => env('app_name'),
 
