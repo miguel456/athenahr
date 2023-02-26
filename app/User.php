@@ -189,4 +189,14 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return ! is_null($this->password);
     }
+
+    /**
+     * Returns profile url.
+     * TODO: Find nicer way to do this
+     * @return string
+     */
+    public function adminlte_profile_url(): string
+    {
+        return route('showSingleProfile', ['user' => $this->id]);
+    }
 }
