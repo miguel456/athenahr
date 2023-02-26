@@ -68,8 +68,8 @@ return [
     ],
 
     'pusher' => [
-        'beams_instance_id' => env(''),
-        'beams_secret_key' => 'Your Secret Key',
+        'beams_instance_id' => env('BEAMS_INSTANCE_ID', null),
+        'beams_secret_key' => env('BEAMS_SECRET_KEY', null),
     ],
 
     'cpanel' => [

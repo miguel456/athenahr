@@ -9,7 +9,7 @@
 		<!-- todo: details component -->
 
 		@foreach($positions as $position)
-				<x-modal id="{{ $position->vacancySlug . '-details' }}" modal-label="{{ $position->vacancySlug . '-details-label' }}" modal-title="{{__('Vacancy details')}}" include-close-button="true">
+				<x-modal id="{{ $position->vacancySlug . '-details' }}" modal-label="{{ $position->vacancySlug . '-details-label' }}" modal-title="{{__('Vacancy details')}}" include-close-button="false">
 
 					@if (is_null($position->vacancyFullDescription))
 
@@ -29,7 +29,8 @@
 						</p>
 					@endif
 
-					<x-slot name="modalFooter"></x-slot>
+					<x-slot name="modalFooter">
+                    </x-slot>
 
 				</x-modal>
 
@@ -61,7 +62,7 @@
 
               <div class="col text-center">
                   <h3>Confira os cargos disponíveis</h3>
-                  <p>Quer colaborar com a equipe da Games Club? Estamos recrutando! Confira um dos nossos cargos abertos. Uma boa equipe é um pilar de uma comunidade bem-sucedida.</p>
+                  <p>Quer colaborar com a equipe da {{ config('app.name') }} Estamos recrutando! Confira um dos nossos cargos abertos. Uma boa equipe é um pilar de uma comunidade bem-sucedida.</p>
               </div>
 
           </div>
@@ -114,11 +115,11 @@
                                           @if ($position->requiresDiscord)
                                               <button style="background-color: #5865F2; color: white" type="button" class="btn" onclick="window.location.href='{{route('discord-apply', ['vacancySlug' => $position->vacancySlug])}}'"><i class="fab fa-discord"></i> {{__('Apply with Discord')}}</button>
                                           @else
-                                              <button type="button" class="btn btn-success" onclick="window.location.href='{{route('renderApplicationForm', ['vacancySlug' => $position->vacancySlug])}}'">{{__('Apply')}}</button>
+                                              <button type="button" class="btn btn-dark" onclick="window.location.href='{{route('renderApplicationForm', ['vacancySlug' => $position->vacancySlug])}}'">{{__('Apply')}}</button>
                                           @endif
                                   @endguest
 
-                                      <button type="button" class="btn btn-info" onclick="$('#{{ $position->vacancySlug }}-details').modal('show')">{{__('Learn more')}}</button>
+                                      <button type="button" class="btn btn-outline-primary" onclick="$('#{{ $position->vacancySlug }}-details').modal('show')">{{__('Learn more')}}</button>
 
 
                               </div>

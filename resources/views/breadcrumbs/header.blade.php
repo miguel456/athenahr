@@ -66,7 +66,7 @@
 
     <nav class="navbar fixed-top navbar-expand-lg navbar-dark">
         <a class="navbar-brand" href="#">
-            <img class="rounded" src="/logo-gc.png" alt="Logo Gamesclub" height="50px">
+            <img class="rounded" src="{{ asset(config('adminlte.logo_img_xl')) }}" alt="Logo {{ config('app.name') }}" height="50px">
         </a>
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
                 aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
@@ -76,23 +76,23 @@
             <ul class="navbar-nav ml-auto float-right">
                 @guest
                     <li class="nav-item">
-                        <button class="btn btn-info" type="button" onclick="window.location.href='{{route('login')}}'"><i class="fas fa-sign-in-alt"></i> {{__('Sign in')}}</button>
+                        <button class="btn btn-dark" type="button" onclick="window.location.href='{{route('login')}}'"><i class="fas fa-sign-in-alt"></i> {{__('Sign in')}}</button>
                     </li>
 
                     <li class="nav-item">
-                        <button class="btn btn-info" type="button" onclick="window.location.href='{{route('register')}}'"><i class="fas fa-plus"></i> {{__('Register')}}</button>
+                        <button class="btn btn-dark" type="button" onclick="window.location.href='{{route('register')}}'"><i class="fas fa-plus"></i> {{__('Register')}}</button>
                     </li>
                 @endguest
 
                 @auth
                     <li class="nav-item">
-                        <button type="button" class="btn btn-info" onclick="window.location.href='{{route('dashboard')}}'">{{__('Dashboard')}}</button>
+                        <button type="button" class="btn btn-dark" onclick="window.location.href='{{route('dashboard')}}'">{{__('Dashboard')}}</button>
                     </li>
 
                     <li class="nav-item">
                         <form method="POST" action="{{route('logout')}}">
                             @csrf
-                            <button type="submit" class="btn btn-danger"><i class="fa fa-power-off"></i>{{__('Sign out')}}</button>
+                            <button type="submit" class="btn btn-outline-danger"><i class="fa fa-power-off"></i> {{__('Sign out')}}</button>
                         </form>
                     </li>
                 @endauth

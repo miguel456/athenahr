@@ -51,17 +51,6 @@ use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 |
 */
 
-Route::get('/uptime', function () {
-    return response()->json([
-        'app' => config('app.name'),
-        'status' => 'up',
-        'version' => '0.7.2',
-        'meta' => [
-            'demo_enabled' => config('demo.is_enabled'),
-        ],
-    ]);
-})->name('uptime');
-
 Route::group(['prefix' => LaravelLocalization::setLocale(), 'middleware' => ['localeSessionRedirect', 'localizationRedirect', 'localeViewPath']], function () {
     Route::group(['prefix' => 'auth', 'middleware' => ['usernameUUID']], function () {
         Auth::routes([

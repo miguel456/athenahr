@@ -11,7 +11,7 @@
           <div class="col-md-7">
             <div class="card-body">
               <div class="brand-wrapper">
-                <img src="{{ config('adminlte.logo_img') }}" alt="logo" class="logo">{{ config('adminlte.logo') }}
+                <img src="{{ asset(config('adminlte.logo_img_xl')) }}" alt="logo" class="logo">
               </div>
               <p class="login-card-description">{{__('Multi-factor authentication is enabled for your account.')}}</p>
               <form action="{{ route('verify2FA') }}" method="POST" id="verify">

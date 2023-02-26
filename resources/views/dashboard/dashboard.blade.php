@@ -8,7 +8,7 @@
 
 @section('js')
 
-  <script src="js/dashboard.js"></script>
+  <script src="{{ asset('js/dashboard.js') }}"></script>
   <x-global-errors></x-global-errors>
 
 @endsection

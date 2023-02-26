@@ -35,7 +35,7 @@ class Ban extends Model
 
     ];
 
-    public $dates = [
+    public $casts = [
         'bannedUntil',
     ];
 
