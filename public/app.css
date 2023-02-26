@@ -4,20 +4,20 @@
 }
 
 .navbar {
-    background: rgb(0, 50, 73);
+    background: rgb(23, 2, 41);
 }
 
 .footer-grad {
-    background: rgb(0, 50, 73);
+    background: rgb(23, 2, 41);
 }
 
 .top-nav-collapse {
-    background-color: #003249;
+    background-color: #170229;
 }
 
 @media only screen and (max-width: 768px) {
     .navbar {
-        background-color: #003249;
+        background-color: #170229;
     }
 }
 
