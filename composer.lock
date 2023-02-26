@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "748b410c3ae5c61138c2240aadb07a71",
+    "content-hash": "4d16e122bc24861cb4a6f20f80dcd46b",
     "packages": [
         {
             "name": "almasaeed2010/adminlte",
@@ -11929,7 +11929,7 @@
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
-        "php": "^8.0",
+        "php": "^8.1",
         "ext-json": "*"
     },
     "platform-dev": {
