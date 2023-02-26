@@ -1,5 +1,5 @@
 
-# RBRecruiter v1.0.1-stable - Integrated Human Resources Management System
+# RBRecruiter v1.0.2-stable - Integrated Human Resources Management System
 
 **Are the big name HR apps too bloated and overkill for your online community? Check RBRecruiter out to see if its right for you!**
 
