@@ -86,13 +86,13 @@
 
                 @auth
                     <li class="nav-item">
-                        <button type="button" class="btn btn-info" onclick="window.location.href='{{route('dashboard')}}'">{{__('Dashboard')}}</button>
+                        <button type="button" class="btn btn-dark" onclick="window.location.href='{{route('dashboard')}}'">{{__('Dashboard')}}</button>
                     </li>
 
                     <li class="nav-item">
                         <form method="POST" action="{{route('logout')}}">
                             @csrf
-                            <button type="submit" class="btn btn-danger"><i class="fa fa-power-off"></i>{{__('Sign out')}}</button>
+                            <button type="submit" class="btn btn-outline-danger"><i class="fa fa-power-off"></i> {{__('Sign out')}}</button>
                         </form>
                     </li>
                 @endauth
