@@ -66,7 +66,7 @@
 
     <nav class="navbar fixed-top navbar-expand-lg navbar-dark">
         <a class="navbar-brand" href="#">
-            <img class="rounded" src="/logo-gc.png" alt="Logo Gamesclub" height="50px">
+            <img class="rounded" src="{{ asset(config('adminlte.logo_img')) }}" alt="Logo Gamesclub" height="50px">
         </a>
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
                 aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
