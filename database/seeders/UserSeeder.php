@@ -60,7 +60,7 @@ class UserSeeder extends Seeder
             'name' => 'Admin',
             'email' => 'staffmember@example.com',
             'email_verified_at' => now(),
-            'username' => 'admin',
+            'username' => 'staff_user',
             'registrationIp' => '0.0.0.0',
             'currentIp' => '0.0.0.0',
             'password' => Hash::make('password'),
@@ -69,8 +69,8 @@ class UserSeeder extends Seeder
 
         $endUser = User::create(([
             'uuid' => 'b741345057274a519144881927be0290', // Ghost
-            'name' => 'Admin',
-            'email' => 'admin@example.com',
+            'name' => 'End User',
+            'email' => 'enduser@example.com',
             'email_verified_at' => now(),
             'username' => 'admin',
             'registrationIp' => '0.0.0.0',
