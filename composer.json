@@ -54,6 +54,9 @@
             "dont-discover": []
         }
     },
+    "conflict": {
+        "ext-psr": "*"
+    },
     "autoload": {
         "psr-4": {
             "App\\": "app/",
