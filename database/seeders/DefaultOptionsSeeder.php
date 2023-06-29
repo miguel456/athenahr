@@ -46,7 +46,9 @@ class DefaultOptionsSeeder extends Seeder
         Options::setOption('password_expiry', '0', 'Defines wether passwords must be reset after $value', 'app_security');
         Options::setOption('force2fa', false, 'Defines whether 2fa is forced upon users', 'app_security');
         Options::setOption('force2faRole', 'reviewer', 'Defines which role to force 2fa for', 'app_security');
-        Options::setOption('requireGameLicense', true, 'Defines whether people need to validate their game license', 'app_security');
+
+
+        Options::setOption('requireGameLicense', true, 'Defines whether people need to validate their game license', 'app_features');
 
         Options::setOption('currentGame', 'MINECRAFT', 'Defines what game we\'re working with', 'app_integration');
 

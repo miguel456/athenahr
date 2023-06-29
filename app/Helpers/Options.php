@@ -21,6 +21,7 @@
 
 namespace App\Helpers;
 
+use App\Enums\OverridableFeatures;
 use App\Enums\Overrides;
 use App\Exceptions\EmptyOptionsException;
 use App\Exceptions\OptionNotFoundException;
@@ -71,6 +72,13 @@ class Options
         return $this->modifyResponse($option, $value);
     }
 
+    public function isFeature(string $optionName): bool
+    {
+       if ($this->getCategory('app_features')->contains('option_name', $optionName)) {
+           return true;
+       }
+       return false;
+    }
 
     /**
      * CHeck if given option is locallu overriden
@@ -193,12 +201,16 @@ class Options
     /**
      * Modifies the outgoing option value according to its override value
      *
-     * @param int $value Setting value
+     * @param string $option
+     * @param int|string $value Setting value
      * @return int Modified setting value accordidng to business rules
      */
-    private function modifyResponse(string $option, int $value): int
+    private function modifyResponse(string $option, int|string $value): int|string
     {
-
+        // TODO: This method should handle bools (feature on/off), we need to move this to getOption, but only after its been refactored. (this is a quick fix)
+        if (!$this->isFeature($option)) {
+            return $value;
+        }
         $modifiedValue = $value;
 
         try {
