@@ -203,7 +203,7 @@ class Options
      *
      * @param string $option
      * @param int|string $value Setting value
-     * @return int Modified setting value accordidng to business rules
+     * @return int|string Modified setting value accordidng to business rules
      */
     private function modifyResponse(string $option, int|string $value): int|string
     {
