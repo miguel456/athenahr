@@ -31,9 +31,9 @@ class UserBannedEvent
 {
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
-    public $user;
+    public User $user;
 
-    public $ban;
+    public Ban $ban;
 
     /**
      * Create a new event instance.
