@@ -30,7 +30,7 @@ class ApplicationDeniedEvent
 {
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
-    public $application;
+    public Application $application;
 
     /**
      * Create a new event instance.

@@ -36,7 +36,7 @@ class Ban extends Model
     ];
 
     public $casts = [
-        'bannedUntil',
+        'bannedUntil' => 'datetime',
     ];
 
     public function user()

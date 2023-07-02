@@ -4,18 +4,20 @@
 
 <head>
 
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-T47K5CG');</script>
-    <!-- End Google Tag Manager -->
+    @if(config('analytics.google.gtm-enabled'))
+        <!-- Google Tag Manager -->
+        <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+                    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+                j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+                'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer','{{ config('analytics.google.gtm-id') }}');</script>
+        <!-- End Google Tag Manager -->
+    @endif
 
     <meta charset="utf-8">
-    <meta name="author" content="GC">
+    <meta name="author" content="{{ __(':appName Team', ['appName' => config('app.name')]) }}">
     <meta name="robots" content="index, follow">
-    <meta name="tags" content="gamesclub, gamescluboficial, games club oficial, games club discord, minecraft, gaming, discord">
+    <meta name="tags" content="{{ config('app.name') }} staff, community recruitment, discord, discord staff">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -25,8 +27,8 @@
 
 
     <title>{{config('app.name')}} | {{ __('Home') }}</title>
-    <meta name="title" content="Games Club Oficial | {{ __('Página Inicial') }}">
-    <meta name="description" content="{{ __('Games Club Oficial - Onde sua diversão acontece!') }}">
+    <meta name="title" content="{{ __(':appName | Home', [':appName' => config('app.name')]) }}">
+    <meta name="description" content="{{ config('app.description') }}">
 
 
     <!-- Font Awesome -->
@@ -110,9 +112,9 @@
                     <div class="container text-center white-text">
                         <div class="white-text text-center wow fadeInUp">
                             <h2>{{config('app.name')}}</h2>
-                            <h5>{{ __('Welcome to the :appName Recruitment Portal!', ['appName' => config('app.name')]) }}</h5>
+                            <h5>{{ __('Welcome to the :appName recruitment portal!', ['appName' => config('app.name')]) }}</h5>
                             <br>
-                            <p>{{ __('We process applications for our Discord server\'s management team here. If you have any questions, don\'t hesistate to contact our support team! Take a look at the open jobs below.') }}</p>
+                            <p>{{ __('Please feel free to take a look at any open roles below. If you see something you like, applying is easy!') }}</p>
                             <p>{!! __('If you\'d like to learn more about our community, make sure to visit our <a href=":mainWebsiteUrlConfigValue" target="_blank">main website</a>!', ['mainWebsiteUrlConfigValue' => config('app.sitehomepage')]) !!}</p>
                         </div>
                     </div>
@@ -167,8 +169,10 @@
                                 @endswitch
 
                                     <a class="mt-3 ml-3 btn btn-primary btn-lg" href="{{route('home')}}" role="button"><i class="fas fa-home"></i> {{ __('Back to safety') }}</a>
-                                    <a target="_blank" class="mt-3 ml-3 btn btn-primary btn-lg" href="https://status.gamescluboficial.com.br" role="button"><i class="fas fa-cogs"></i> {{ __('System status') }}</a>
 
+                                    @if(!empty(config('app.statuspage')))
+                                        <a target="_blank" class="mt-3 ml-3 btn btn-primary btn-lg" href="{{ config('app.statuspage') }}" role="button"><i class="fas fa-cogs"></i> {{ __('System status') }}</a>
+                                    @endif
 
                             </div>
                         </div>
